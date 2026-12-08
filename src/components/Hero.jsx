@@ -1,34 +1,63 @@
-import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
-import { motion, useReducedMotion } from "motion/react";
-import { Spotlight } from "./ui/Spotlight";
-import { DataRelayStage } from "./hero/DataRelayStage";
+import { ArrowRight } from "@phosphor-icons/react";
+
+const pilotRatings = [
+  { model: "GPT-6.1 Terra", elo: "1,374", record: "4–0", unfinished: "2" },
+  { model: "Claude Sonnet 5.5", elo: "1,089", record: "3–2", unfinished: "1" },
+  { model: "Kimi K3.1 Pro", elo: "831", record: "0–2", unfinished: "4" },
+  { model: "DeepSeek V4 Pro", elo: "764", record: "0–3", unfinished: "3" },
+];
 
 export function Hero() {
-  const reduceMotion = useReducedMotion();
-  const enter = (delay) => ({
-    initial: reduceMotion ? false : { opacity: 0, transform: "translateY(18px)" },
-    animate: { opacity: 1, transform: "translateY(0)" },
-    transition: { duration: reduceMotion ? 0 : 0.58, delay: reduceMotion ? 0 : delay, ease: [0.23, 1, 0.32, 1] },
-  });
-
   return (
     <section className="hero">
-      <Spotlight />
       <div className="shell hero-inner">
         <div className="hero-copy">
-          <motion.p {...enter(0.05)} className="hero-intro">Software for players who keep track</motion.p>
-          <motion.h1 {...enter(0.13)}>Game screens <em>become history.</em></motion.h1>
-          <motion.p {...enter(0.21)} className="hero-body">We turn hard-to-export game screens and footage into records players can review, keep, and use.</motion.p>
-          <motion.div {...enter(0.29)} className="hero-actions">
-            <a className="button button-primary" href="https://dynastycentral.gg">
-              Explore Dynasty Central <ArrowUpRight size={16} aria-hidden="true" />
+          <h1>Benchmarks for AI models on deep strategy games.</h1>
+          <p className="hero-body">
+            Practice Mode Labs turns real games into deterministic evaluation environments and
+            reinforcement-learning tasks, alongside software for the players who study them.
+          </p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="/stronghold-bench/">
+              See Stronghold Bench
             </a>
-            <a className="hero-text-link" href="#how-it-works">
-              See how it works <ArrowRight size={15} aria-hidden="true" />
+            <a className="hero-text-link" href="/blog/stronghold-bench/">
+              Read the pilot post <ArrowRight size={15} aria-hidden="true" />
             </a>
-          </motion.div>
+          </div>
         </div>
-        <div className="hero-demo"><DataRelayStage /></div>
+
+        <aside className="hero-board" aria-label="Stronghold Bench preliminary PvP leaderboard">
+          <div className="board-head">
+            <h2>Stronghold Bench · PvP pilot</h2>
+            <p>12 side-swapped matches on Love Thy Neighbour (seed 1)</p>
+          </div>
+          <div className="board-table-wrap">
+            <table className="board-table">
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Elo</th>
+                  <th scope="col">W–L</th>
+                  <th scope="col">Cutoff</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pilotRatings.map((row) => (
+                  <tr key={row.model}>
+                    <th scope="row">{row.model}</th>
+                    <td>{row.elo}</td>
+                    <td>{row.record}</td>
+                    <td>{row.unfinished}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="board-note">
+            CPU ladder (7 models, 3 maps): 4 beat the Rat; 0 beat Saladin or the Wolf.
+          </p>
+        </aside>
       </div>
     </section>
   );

@@ -29,7 +29,7 @@ export function ContactForm() {
 
       setForm(initialForm);
       setStatus("sent");
-      setFeedback("Thanks—we’ll read this and get back to you.");
+      setFeedback("Thanks — we’ll read this and get back to you.");
     } catch (error) {
       setStatus("error");
       setFeedback(error.message || "We couldn’t send that message. Please try again.");
@@ -39,7 +39,7 @@ export function ContactForm() {
   return (
     <form className="contact-form" onSubmit={submit}>
       <div className="form-field">
-        <label htmlFor="contact-email">Your email</label>
+        <label htmlFor="contact-email">Email</label>
         <input
           id="contact-email"
           name="email"
@@ -53,13 +53,13 @@ export function ContactForm() {
         />
       </div>
       <div className="form-field">
-        <label htmlFor="contact-message">What are you tracking by hand?</label>
+        <label htmlFor="contact-message">Message</label>
         <textarea
           id="contact-message"
           name="message"
           rows="4"
           maxLength="1800"
-          placeholder="Tell us about the game, the community, and the workflow."
+          placeholder="Sponsor a benchmark run, propose a model, or talk about a game."
           value={form.message}
           onChange={updateField}
           required
@@ -67,14 +67,23 @@ export function ContactForm() {
       </div>
       <div className="form-honeypot" aria-hidden="true">
         <label htmlFor="contact-website">Website</label>
-        <input id="contact-website" name="website" tabIndex="-1" autoComplete="off" value={form.website} onChange={updateField} />
+        <input
+          id="contact-website"
+          name="website"
+          tabIndex="-1"
+          autoComplete="off"
+          value={form.website}
+          onChange={updateField}
+        />
       </div>
       <div className="contact-form-footer">
         <button className="button button-primary" type="submit" disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : "Send your workflow"}
-          {status !== "sending" && <ArrowRight size={16} aria-hidden="true" />}
+          {status === "sending" ? "Sending…" : "Send message"}
+          {status !== "sending" && <ArrowRight size={15} aria-hidden="true" />}
         </button>
-        <p className={`form-feedback ${status === "error" ? "is-error" : ""}`} aria-live="polite">{feedback}</p>
+        <p className={`form-feedback ${status === "error" ? "is-error" : ""}`} aria-live="polite">
+          {feedback}
+        </p>
       </div>
     </form>
   );

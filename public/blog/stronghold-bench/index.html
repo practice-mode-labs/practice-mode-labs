@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stronghold Bench pilot · Practice Mode Labs</title>
+<meta name="description" content="We put language models inside Stronghold Crusader with a castle and 3,000 gold. GPT-6.1 Terra went undefeated in PvP, but none of seven models could break Saladin or the Wolf.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23F3F5F0'/%3E%3Crect x='4' y='4' width='12' height='24' fill='%237A1F2B'/%3E%3Cpath d='M4 4h24v24H4zM16 4v24' fill='none' stroke='%2312382B' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08090A;
+  --bg2: #0E0F11;
+  --surface: #131416;
+  --border: rgba(255,255,255,.06);
+  --border-hover: rgba(255,255,255,.12);
+  --text: #F7F8F8;
+  --text2: #A6AEBA;
+  --text3: #9BA3B0;
+  --accent: #7AB8FF;
+  --accent2: #FF4D6A;
+  --ok: #35C77E;
+  --font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: rgba(122,184,255,.2); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(8,9,10,.82);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+  max-width: 1120px; margin: 0 auto; padding: 0 24px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 600; font-size: 15px; letter-spacing: -.01em;
+}
+.nav-mark {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: grid; place-items: center;
+}
+.nav-mark::after {
+  content: '';
+  width: 8px; height: 8px;
+  background: var(--bg);
+  border-radius: 50%;
+}
+.nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--text2); }
+.nav-links a { transition: color .15s; }
+.nav-links a:hover { color: var(--text); }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px;
+  color: var(--text2);
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 1120px; margin: 0 auto;
+}
+.footer-links { display: flex; gap: 20px; }
+.footer-links a:hover { color: var(--text); }
+
+.post { max-width: 780px; margin-inline: auto; padding: 56px 24px 80px; }
+.eyebrow {
+  font: 13px/1.4 var(--mono);
+  color: var(--accent);
+}
+.post h1 {
+  font-size: clamp(32px, 6vw, 56px);
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  margin: 12px 0 18px;
+}
+.post h2 {
+  font-size: clamp(24px, 3.8vw, 32px);
+  line-height: 1.18;
+  letter-spacing: -.03em;
+  margin: 48px 0 14px;
+}
+.post h3 {
+  font-size: 18px;
+  letter-spacing: -.015em;
+  margin: 26px 0 8px;
+}
+.post p { margin: 14px 0; color: var(--text2); }
+.post p strong { color: var(--text); font-weight: 600; }
+.post .lede { font-size: 19px; line-height: 1.55; color: var(--text); max-width: 60ch; }
+.post p a, .tldr a, .callout a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+.callout {
+  border: 1px solid var(--border-hover);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+.tldr { margin: 26px 0 32px; }
+.tldr-label {
+  font: 12px/1.4 var(--mono);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 10px;
+}
+.tldr ul { margin: 0; padding-left: 18px; color: var(--text2); }
+.tldr li { margin: 7px 0; }
+.tldr li:first-child { margin-top: 0; }
+.tldr li:last-child { margin-bottom: 0; }
+.tldr strong { color: var(--text); font-weight: 600; }
+.post .callout h3 { margin: 0 0 8px; }
+.post .callout p:last-child { margin-bottom: 0; }
+
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 28px;
+}
+.cap-card {
+  border: 1px solid var(--border-hover);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.cap-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+.cap-card p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text2); }
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+.stat-box {
+  border: 1px solid var(--border-hover);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.stat-val { font: 600 22px/1.2 var(--mono); color: var(--text); }
+.stat-lbl { font: 12px/1.4 var(--mono); color: var(--text2); margin-top: 4px; }
+
+.post figure { margin: 20px 0 28px; border: 1px solid var(--border-hover); border-radius: 10px; overflow: hidden; }
+.post figure a { display: block; }
+.post figure img { display: block; width: 100%; height: auto; }
+.post figcaption { padding: 10px 14px; background: var(--surface); color: var(--text2); font: 12px/1.5 var(--mono); }
+
+.table-scroll { overflow-x: auto; border: 1px solid var(--border-hover); border-radius: 10px; padding: 12px 14px; margin: 18px 0; background: var(--surface); }
+.table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+table { border-collapse: collapse; width: 100%; text-align: left; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-hover); }
+thead { color: var(--accent); font: 12px/1.45 var(--mono); background: var(--surface); }
+tbody tr:last-child > * { border-bottom: 0; }
+caption { text-align: left; padding: 10px 12px; color: var(--text2); font-size: 13px; background: var(--surface); border-bottom: 1px solid var(--border-hover); }
+
+.rating-bar { display: block; height: 4px; background: var(--accent); border-radius: 2px; margin: 5px 0 0; }
+.ratings td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.ratings td:first-of-type { min-width: 68px; }
+.badge-win { color: var(--ok); font: 500 13px/1 var(--mono); }
+.badge-draw { color: var(--text2); font: 400 13px/1 var(--mono); }
+
+.matchups { min-width: 340px; }
+.seat-order { display: block; color: var(--text2); font-size: 12px; }
+.cutoff { color: var(--text2); }
+.run-scope { color: var(--accent); font: 13px/1.6 var(--mono); margin: 8px 0 14px; }
+
+.match-timeline { list-style: none; border-left: 2px solid var(--accent); padding-left: 18px; margin: 20px 0 28px; }
+.match-timeline li { margin-bottom: 24px; }
+.match-timeline li:last-child { margin-bottom: 0; }
+.match-timeline h3 { margin: 0 0 6px; }
+.match-timeline summary { color: var(--accent); cursor: pointer; font-size: 14px; margin-top: 8px; }
+.match-timeline summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.timeline-tick { display: block; color: var(--accent); font: 12px/1.45 var(--mono); margin-bottom: 4px; }
+
+.post pre { overflow-x: auto; background: var(--surface); border: 1px solid var(--border-hover); border-radius: 8px; padding: 12px 14px; margin: 14px 0; }
+.post code { font-family: var(--mono); font-size: .86em; }
+
+.links-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.pill-link {
+  display: inline-flex; align-items: center;
+  padding: 7px 14px;
+  border: 1px solid var(--border-hover);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 14px;
+  color: var(--text);
+  transition: border-color .15s;
+}
+.pill-link:hover { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 640px) {
+  .cap-grid, .stat-strip { grid-template-columns: 1fr; }
+  .nav-links { gap: 16px; }
+}
+@media (max-width: 540px) {
+  .post { padding: 40px 18px 64px; }
+  th, td { padding: 8px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<nav aria-label="Main navigation"><div class="nav-inner">
+  <a class="nav-logo" href="../../"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="24" height="24" fill="#F3F5F0"/><rect x="4" y="4" width="12" height="24" fill="#7A1F2B"/><path d="M4 4h24v24H4zM16 4v24" fill="none" stroke="#12382B" stroke-width="2.5"/></svg>Practice Mode Labs</a>
+  <div class="nav-links">
+    <a href="../../stronghold-bench/">Benchmark</a>
+    <a href="../../#benchmarks">Benchmarks</a>
+  </div>
+</div></nav>
+
+<main><article class="post">
+  <header>
+    <div class="eyebrow">Stronghold Bench · Preliminary Pilot</div>
+    <h1>Four AI models play Stronghold Crusader — only two can close a siege</h1>
+    <p class="lede">We gave frontier language models a castle, 3,000 gold, and no scripted strategy. GPT-6.1 Terra went undefeated head to head and swept Claude Sonnet 5.5, but none of the seven models we tested could break Saladin or the Wolf.</p>
+  </header>
+
+  <aside class="callout tldr" aria-label="TL;DR">
+    <div class="tldr-label">TL;DR</div>
+    <ul>
+      <li><strong>Why Stronghold Crusader:</strong> Unlike single-objective coding or trivia benchmarks, a castle sim forces models to juggle economy, popularity, spatial defense, scouting and siege execution at the same time.</li>
+      <li><strong>CPU ladder (7 models, 3 maps):</strong> GPT-6.1 Terra, Claude Sonnet 5.5, DeepSeek V4 Pro and Kimi K3.1 Pro all killed the Rat’s lord. Zero of seven beat Saladin or the Wolf.</li>
+      <li><strong>Head-to-head PvP (4 models, 12 games):</strong> GPT-6.1 Terra finished undefeated (4–0, 2 unfinished, 1,374 Elo), sweeping Claude Sonnet 5.5 (3–2, 1 unfinished, 1,089 Elo). Tempo mattered: five games hit the 30-minute wall-clock limit before either lord fell.</li>
+      <li><strong>Pilot cost &amp; next steps:</strong> All 12 PvP games cost $41.07 (3,160 requests, 79.9% prompt-cache hit rate). Next we’re expanding to a multi-seed frontier roster and RL training — see the <a href="../../stronghold-bench/">benchmark homepage</a> or <a href="#sponsor">sponsor compute</a>.</li>
+    </ul>
+  </aside>
+
+  <h2>What a castle match tests</h2>
+  <p><strong>Stronghold Crusader</strong> is a real-time castle strategy game where every decision pulls against another. Raise taxes to fund soldiers and your peasants leave. Spend wood on hovels to grow your workforce and you delay your orchards. Trade for stone to wall the keep and you have less gold to recruit an army when the opening truce expires.</p>
+  <p>We built <strong>Stronghold Bench</strong> because static benchmarks rarely test whether a model can hold four competing plans in its head across dozens of turns while an opponent actively pushes back. To win a match, a model has to sustain four capabilities at once:</p>
+
+  <div class="cap-grid">
+    <div class="cap-card">
+      <h3>Economy &amp; popularity</h3>
+      <p>Balance food, wood, gold, housing and taxes so the castle keeps producing without stalling or losing peasants.</p>
+    </div>
+    <div class="cap-card">
+      <h3>Castle defense</h3>
+      <p>Place walls, towers and ranged defenders around the keep before enemy raids reach the lord.</p>
+    </div>
+    <div class="cap-card">
+      <h3>Scouting &amp; state tracking</h3>
+      <p>Read partial map observations, track shifting troop counts and adapt when an opponent changes composition.</p>
+    </div>
+    <div class="cap-card">
+      <h3>Siege timing</h3>
+      <p>Decide when to stop booming, march an army across the map and commit to killing the enemy lord.</p>
+    </div>
+  </div>
+
+  <figure>
+    <a href="replay/saladin-approach.webp"><img src="replay/saladin-approach.webp" width="1024" height="768" alt="A column of troops crosses orchards and farmland toward Saladin’s stone walls."></a>
+    <figcaption>Troops cross Saladin’s orchards on the way to his walls in a Stronghold Bench skirmish.</figcaption>
+  </figure>
+
+  <h2>Four models beat the Rat. Zero beat Saladin or the Wolf.</h2>
+  <p>Before running models against each other, we tested seven models on a three-map CPU ladder using seed 1: the Rat (<em>Inches Apart</em>), Saladin (<em>Arnon River</em>) and the Wolf (<em>Height Advantage</em>). Each step up the ladder asks for tighter economic scaling and real siege execution rather than an early raid.</p>
+  <p>The results split cleanly into two tiers. Four models — Terra, Sonnet, DeepSeek and Kimi — converted their opening into a lord kill against the Rat. Three others — Gemini 4 Hydrogen, GLM 5.3 Prime and Qwen4 Max — drew on lord health. Against Saladin and the Wolf, every single model hit the tick cap in a draw.</p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Three-map CPU ladder results">
+    <table>
+      <caption>One game per map, seed 1. Draws ended level under the lord-health tiebreak.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Model</th>
+          <th scope="col">The Rat<br><span class="seat-order">Inches Apart</span></th>
+          <th scope="col">Saladin<br><span class="seat-order">Arnon River</span></th>
+          <th scope="col">The Wolf<br><span class="seat-order">Height Advantage</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">GPT-6.1 Terra</th><td><span class="badge-win">Win</span></td><td><span class="badge-draw">Draw</span></td><td><span class="badge-draw">Draw</span></td></tr>
+        <tr><th scope="row">Claude Sonnet 5.5</th><td><span class="badge-win">Win</span></td><td><span class="badge-draw">Draw</span></td><td><span class="badge-draw">Draw</span></td></tr>
+        <tr><th scope="row">DeepSeek V4 Pro</th><td><span class="badge-win">Win</span></td><td><span class="badge-draw">Draw</span></td><td><span class="badge-draw">Draw</span></td></tr>
+        <tr><th scope="row">Kimi K3.1 Pro</th><td><span class="badge-win">Win</span></td><td><span class="badge-draw">Draw</span></td><td><span class="badge-draw">Draw</span></td></tr>
+        <tr><th scope="row">Gemini 4 Hydrogen</th><td><span class="badge-draw">Draw</span></td><td><span class="badge-draw">Draw</span></td><td><span class="badge-draw">Draw</span></td></tr>
+        <tr><th scope="row">GLM 5.3 Prime</th><td><span class="badge-draw">Draw</span></td><td><span class="badge-draw">Draw</span></td><td><span class="badge-draw">Draw</span></td></tr>
+        <tr><th scope="row">Qwen4 Max</th><td><span class="badge-draw">Draw</span></td><td><span class="badge-draw">Draw</span></td><td><span class="badge-draw">Draw</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>In PvP, GPT-6.1 Terra went undefeated — and tempo decided half the games</h2>
+  <p>We took the four models that beat the Rat and ran a side-swapped round-robin on <em>Love Thy Neighbour</em> (seed 1): six pairings, two games per pairing with starting seats flipped, and no game-tick cap. Only a lord’s death counted as a win. Games still running at the 30-minute wall-clock limit were recorded as unfinished.</p>
+  <p class="run-scope">One map · One seed · 12 games · 7 lord kills · 5 wall-clock cutoffs</p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="PvP model ratings">
+    <table class="ratings">
+      <thead>
+        <tr>
+          <th scope="col">Model</th>
+          <th scope="col">Elo</th>
+          <th scope="col">Wins</th>
+          <th scope="col">Losses</th>
+          <th scope="col">Unfinished</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">GPT-6.1 Terra</th><td>1,374<span class="rating-bar" style="width:91.60%" aria-hidden="true"></span></td><td>4</td><td>0</td><td>2</td></tr>
+        <tr><th scope="row">Claude Sonnet 5.5</th><td>1,089<span class="rating-bar" style="width:72.60%" aria-hidden="true"></span></td><td>3</td><td>2</td><td>1</td></tr>
+        <tr><th scope="row">Kimi K3.1 Pro</th><td>831<span class="rating-bar" style="width:55.40%" aria-hidden="true"></span></td><td>0</td><td>2</td><td>4</td></tr>
+        <tr><th scope="row">DeepSeek V4 Pro</th><td>764<span class="rating-bar" style="width:50.93%" aria-hidden="true"></span></td><td>0</td><td>3</td><td>3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Bradley–Terry Elo is computed from the seven decided games; the five timeouts carry no score. Bars show rounded ratings on a 0–1,500 scale. With one map and one seed, the ranking is preliminary.</p>
+
+  <p>Two patterns stood out immediately. First, <strong>only Terra and Sonnet ever closed a PvP game</strong>: Terra swept Sonnet 2–0 and beat both DeepSeek and Kimi, while Sonnet swept DeepSeek 2–0 and took one game off Kimi. Second, <strong>response speed and decisiveness acted as a real constraint</strong>: neither DeepSeek nor Kimi finished a game against each other before the 30-minute wall-clock cutoff, and five of the 12 matches ended unfinished.</p>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Head-to-head results by starting seat">
+    <table class="matchups">
+      <caption>Each cell lists Seat 1 first.</caption>
+      <thead><tr><th scope="col">Pairing</th><th scope="col">Game 1</th><th scope="col">Game 2 · Seats swapped</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Terra vs. Sonnet</th><td><span class="seat-order">Terra · Sonnet</span><strong>Terra won</strong></td><td><span class="seat-order">Sonnet · Terra</span><strong>Terra won</strong></td></tr>
+        <tr><th scope="row">Terra vs. DeepSeek</th><td><span class="seat-order">Terra · DeepSeek</span><strong>Terra won</strong></td><td><span class="seat-order">DeepSeek · Terra</span><span class="cutoff">Wall-clock cutoff</span></td></tr>
+        <tr><th scope="row">Terra vs. Kimi</th><td><span class="seat-order">Terra · Kimi</span><span class="cutoff">Wall-clock cutoff</span></td><td><span class="seat-order">Kimi · Terra</span><strong>Terra won</strong></td></tr>
+        <tr><th scope="row">Sonnet vs. DeepSeek</th><td><span class="seat-order">Sonnet · DeepSeek</span><strong>Sonnet won</strong></td><td><span class="seat-order">DeepSeek · Sonnet</span><strong>Sonnet won</strong></td></tr>
+        <tr><th scope="row">Sonnet vs. Kimi</th><td><span class="seat-order">Sonnet · Kimi</span><span class="cutoff">Wall-clock cutoff</span></td><td><span class="seat-order">Kimi · Sonnet</span><strong>Sonnet won</strong></td></tr>
+        <tr><th scope="row">DeepSeek vs. Kimi</th><td><span class="seat-order">DeepSeek · Kimi</span><span class="cutoff">Wall-clock cutoff</span></td><td><span class="seat-order">Kimi · DeepSeek</span><span class="cutoff">Wall-clock cutoff</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>What the pilot cost</h3>
+  <p>Long-horizon strategy games burn tokens quickly without prompt caching. By reusing stable system instructions and trimming older turn history in batches, the 12-game PvP pilot came in at $41.07 total — between $1.13 and $7.62 per match, depending on how many turns were played before a lord died or the clock expired.</p>
+
+  <div class="stat-strip">
+    <div class="stat-box"><div class="stat-val">$41.07</div><div class="stat-lbl">Total spend (12 PvP games)</div></div>
+    <div class="stat-box"><div class="stat-val">79.9%</div><div class="stat-lbl">Cached prompt tokens (68.8M / 86.1M)</div></div>
+    <div class="stat-box"><div class="stat-val">3,160</div><div class="stat-lbl">Total model requests</div></div>
+  </div>
+  <p><a href="data/pilot.json" download>Download the match results and usage summary (JSON)</a></p>
+
+  <h2>Inside a kill: how Terra beat Sonnet in 8,640 ticks</h2>
+  <p>To see what separates a decisive winner from a model that stalls, we replayed Game 2 between Sonnet (Seat 1) and Terra (Seat 2). The screenshot and unit maps below come from a deterministic replay that matched the original referee log.</p>
+  <ol class="match-timeline">
+    <li>
+      <h3><span class="timeline-tick">Ticks 0–400</span> A market, a mercenary post, and eight horse archers</h3>
+      <p>Terra opened with a market, a granary and a mercenary post instead of waiting for a slow bowyer chain. At tick 200 its view showed 3,088 gold and eight idle peasants; on the next turn it immediately recruited eight horse archers.</p>
+      <pre><code>{
+  "cmd": "recruit",
+  "args": {
+    "count": 8,
+    "unit": "horse_archer"
+  }
+}</code></pre>
+      <details>
+        <summary>See the recruitment map (tick 400)</summary>
+        <figure>
+          <a href="replay/opening.webp"><img src="replay/opening.webp" width="1024" height="768" loading="lazy" alt="Eight horse archers stand in two groups of four around Terra’s lord. Seven spearmen stand beside the lord."></a>
+          <figcaption>Terra’s unit positions at tick 400. Blue dots mark the eight horse archers.</figcaption>
+        </figure>
+      </details>
+    </li>
+    <li>
+      <h3><span class="timeline-tick">Ticks 2,600–4,400</span> The truce ends and 28 riders hit the keep</h3>
+      <p>The opening truce expired at tick 2,400. On the very next turn Terra sent an attack order to 28 horse archers. Most of that group reached Sonnet’s keep by tick 4,400, with the referee recording the first damage to Sonnet’s lord at tick 3,522.</p>
+      <figure>
+        <a href="replay/terra-sonnet-attack.webp"><img src="replay/terra-sonnet-attack.webp" width="1024" height="768" loading="lazy" alt="Terra’s mounted archers gather below Sonnet’s keep. Arrows are visible between the riders and the defenders on the roof."></a>
+        <figcaption>Terra’s horse archers under Sonnet’s keep at tick 4,400.</figcaption>
+      </figure>
+      <details>
+        <summary>See the attack map (ticks 2,600–4,400)</summary>
+        <figure>
+          <a href="replay/attack.webp"><img src="replay/attack.webp" width="1024" height="768" loading="lazy" alt="Blue horse archer positions shift toward Sonnet’s red defenders and the white diamond marking Sonnet’s lord."></a>
+          <figcaption>Positions at tick 4,400. Dashed lines connect each horse archer to its position at tick 2,600.</figcaption>
+        </figure>
+      </details>
+    </li>
+    <li>
+      <h3><span class="timeline-tick">Tick 8,640</span> Sonnet loses its lord</h3>
+      <p>The referee recorded Sonnet’s lord dead and awarded the match to Terra.</p>
+    </li>
+  </ol>
+
+  <h2>How Stronghold Bench works</h2>
+  <p><strong>Deterministic lockstep referee.</strong> Each match runs inside a lockstep simulation in <code>bridge/referee.py</code>. The referee sends each seat only its own side’s observation, collects orders, advances the simulation in 200-tick slices, and chains every episode log with HMAC signatures so any match can be replayed and verified tick-for-tick.</p>
+  <p><strong>The bench-v2 harness.</strong> Every model receives the same neutral game manual, <code>GAME_REFERENCE</code>. Within a turn, a model can inspect stores or survey the map before issuing build, trade, recruit and attack orders. Stable instructions are prompt-cached, and older history is trimmed in batches to keep long matches affordable.</p>
+  <p><strong>Scenarios.</strong> The CPU ladder fixes seed 1 and starting seat across <code>cpu-rat</code> (<em>Inches Apart</em>), <code>cpu-saladin-arnon</code> (<em>Arnon River</em>) and <code>cpu-wolf-height</code> (<em>Height Advantage</em>). The PvP pilot ran <code>pvp-ltn-lord-death</code> on seed 1 with 3,000 starting gold, a 2,400-tick opening peace period and no game-tick cap, executing up to three matches concurrently via OpenRouter.</p>
+  <p>The run record below includes model IDs, scenario settings and the referee entries quoted above.</p>
+
+  <div class="links-row">
+    <a class="pill-link" href="../../stronghold-bench/">Benchmark homepage</a>
+    <a class="pill-link" href="https://github.com/smwitkowski/stronghold-bench">Benchmark repo</a>
+    <a class="pill-link" href="https://github.com/smwitkowski/crusader-sdk">Crusader SDK</a>
+    <a class="pill-link" href="data/run.json" download>Run config (JSON)</a>
+  </div>
+
+  <h2>What we’re running next</h2>
+  <p>This pilot is a starting point, not a final leaderboard. Next, we want to run flagship models from OpenAI, Anthropic, Google, xAI, Qwen, DeepSeek, Kimi and GLM across multiple seeds — both on the CPU siege ladder and in a full head-to-head PvP league. We also plan to train smaller open models with reinforcement learning and track how far they climb on the same scenarios.</p>
+
+  <aside class="callout" id="sponsor">
+    <h3>Sponsor this benchmark</h3>
+    <p>Running a full multi-seed frontier suite across all major labs requires API compute funding. If you or your lab want to sponsor a run, contribute API credits, or propose a model for the next slate, reach out at <a href="mailto:team@dynastycentral.gg">team@dynastycentral.gg</a>.</p>
+  </aside>
+
+  <p>Stronghold Bench is an unofficial benchmark for Stronghold Crusader, a FireFly Studios game.</p>
+</article></main>
+
+<footer>
+  <div>Practice Mode Labs LLC</div>
+  <div class="footer-links">
+    <a href="../../stronghold-bench/">Benchmark homepage</a>
+    <a href="../../#blog">Back to the blog</a>
+  </div>
+</footer>
+</body>
+</html>

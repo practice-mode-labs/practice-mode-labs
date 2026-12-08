@@ -1,0 +1,840 @@
+{
+  "suite": "pvp-4model-bench-v2",
+  "runner": "eval.league",
+  "image_tag": "crusader-base:bench-v2",
+  "api_provider": "OpenRouter",
+  "players": [
+    "llm:openai/gpt-6.1-terra",
+    "llm:anthropic/claude-sonnet-5.5",
+    "llm:deepseek/deepseek-v4-pro",
+    "llm:moonshotai/kimi-k3.1-pro"
+  ],
+  "league": {
+    "seat_orders_per_pair": 2,
+    "jobs": 3,
+    "max_seconds": 1800,
+    "continue_on_error": true,
+    "reserved_budget_usd": 500,
+    "results_file": "pilot.json"
+  },
+  "recorded_start": {
+    "scenario": {
+      "alert_min_ticks": 200,
+      "availability": true,
+      "cap_rule": "lord_death",
+      "equal_start": true,
+      "peace_ticks": 2400,
+      "save": "bench-mvm-ltn-v1",
+      "scenario_name": "pvp-ltn-lord-death",
+      "scenario_sha256": "a780730bed89fd8e00f9a7cf8ef42a0ccaf344b96d31a7db5346f3bd183c2e86",
+      "slice_ticks": 200,
+      "start_gold": 3000,
+      "tick_budget": null,
+      "view_version": 2
+    },
+    "seed": 1,
+    "exe_sha256": "3bb0a8c1e72331b3a30a5aa93ed94beca0081b476b04c1960e26d5b45387ac5a",
+    "module_sha256": "d9aae4a350a0c53ec36dc3fdb03ca02f7b84512e0c8f56f5b2d371efc34d95db:9700b8db512156c1492337fcdcaf3059bab4483188901a18dcf107526861e1d9",
+    "save_sha256": "c474e7975df11930cb18b19318ed926f60949ab3785d2494a52845173ae7ca73",
+    "ucp3_version": "3.0.7-77c6accf14a55fb95434fe6ffd96516e005568b5"
+  },
+  "featured_match": {
+    "match_id": "llm%3Aopenai%2Fgpt-6.1-terra-vs-llm%3Aanthropic%2Fclaude-sonnet-5.5-s1-2",
+    "seats": {
+      "1": "anthropic/claude-sonnet-5.5",
+      "2": "openai/gpt-6.1-terra"
+    },
+    "referee_log_excerpt": [
+      {
+        "seq": 36,
+        "kind": "input",
+        "slice": 0,
+        "player": 2,
+        "cmd": "build",
+        "args": {
+          "building": "market",
+          "x": 120,
+          "y": 210
+        }
+      },
+      {
+        "seq": 38,
+        "kind": "input",
+        "slice": 0,
+        "player": 2,
+        "cmd": "build",
+        "args": {
+          "building": "granary",
+          "x": 124,
+          "y": 200
+        }
+      },
+      {
+        "seq": 40,
+        "kind": "input",
+        "slice": 0,
+        "player": 2,
+        "cmd": "build",
+        "args": {
+          "building": "mercenary_post",
+          "x": 150,
+          "y": 200
+        }
+      },
+      {
+        "seq": 70,
+        "kind": "command",
+        "slice": 0,
+        "tick": 200,
+        "player": 2,
+        "cmd": "build",
+        "stage": "exec",
+        "ok": true
+      },
+      {
+        "seq": 71,
+        "kind": "command",
+        "slice": 0,
+        "tick": 200,
+        "player": 2,
+        "cmd": "build",
+        "stage": "exec",
+        "ok": true
+      },
+      {
+        "seq": 72,
+        "kind": "command",
+        "slice": 0,
+        "tick": 200,
+        "player": 2,
+        "cmd": "build",
+        "stage": "exec",
+        "ok": true
+      },
+      {
+        "seq": 106,
+        "kind": "input",
+        "slice": 1,
+        "player": 2,
+        "cmd": "recruit",
+        "args": {
+          "count": 8,
+          "unit": "horse_archer"
+        }
+      },
+      {
+        "seq": 133,
+        "kind": "command",
+        "slice": 1,
+        "tick": 400,
+        "player": 2,
+        "cmd": "recruit",
+        "stage": "exec",
+        "ok": true
+      },
+      {
+        "seq": 671,
+        "kind": "input",
+        "slice": 12,
+        "player": 2,
+        "cmd": "attack",
+        "args": {
+          "target_id": 3,
+          "unit_ids": [
+            4,
+            10,
+            20,
+            21,
+            22,
+            28,
+            30,
+            32,
+            34,
+            46,
+            47,
+            49,
+            51,
+            63,
+            69,
+            71,
+            73,
+            79,
+            81,
+            84,
+            85,
+            93,
+            104,
+            110,
+            117,
+            120,
+            123,
+            125
+          ]
+        }
+      },
+      {
+        "seq": 685,
+        "kind": "command",
+        "slice": 12,
+        "tick": 2600,
+        "player": 2,
+        "cmd": "attack",
+        "stage": "exec",
+        "ok": true
+      },
+      {
+        "seq": 980,
+        "kind": "event",
+        "tick": 3522,
+        "player": 1,
+        "type": "match_alert",
+        "text": "Own lord damaged"
+      },
+      {
+        "seq": 5583,
+        "kind": "match_end",
+        "tick": 8640,
+        "outcome": {
+          "reason": "lord dead",
+          "winner": 2
+        }
+      }
+    ],
+    "replayed_observation": {
+      "matched_slices": 1,
+      "seat": 2,
+      "tick": 200,
+      "state_excerpt": {
+        "gold": 3088,
+        "population": 18,
+        "popularity": 91.25,
+        "idle_peasants": 8
+      }
+    },
+    "replay_stills": {
+      "source": "Game framebuffer captured during replay of the original logged commands.",
+      "verified_slices": 44,
+      "verified_outcome": {
+        "reason": "lord dead",
+        "winner": 2
+      },
+      "frames": [
+        {
+          "tick": 4400,
+          "path": "../replay/terra-sonnet-attack.webp"
+        },
+        {
+          "tick": 8640,
+          "path": "../replay/finish.webp"
+        }
+      ]
+    },
+    "replay_unit_maps": {
+      "source": "Unit observations collected at the end of fingerprint-matched replay slices.",
+      "opening": {
+        "path": "../replay/opening.webp",
+        "snapshot": {
+          "tick": 400,
+          "verified_slices": 2,
+          "units": [
+            {
+              "id": 5,
+              "owner": 2,
+              "type": "lord",
+              "x": 138,
+              "y": 207
+            },
+            {
+              "id": 20,
+              "owner": 2,
+              "type": "horse_archer",
+              "x": 140,
+              "y": 203
+            },
+            {
+              "id": 21,
+              "owner": 2,
+              "type": "horse_archer",
+              "x": 142,
+              "y": 213
+            },
+            {
+              "id": 22,
+              "owner": 2,
+              "type": "horse_archer",
+              "x": 141,
+              "y": 213
+            },
+            {
+              "id": 23,
+              "owner": 2,
+              "type": "spearman",
+              "x": 130,
+              "y": 211
+            },
+            {
+              "id": 24,
+              "owner": 2,
+              "type": "spearman",
+              "x": 132,
+              "y": 209
+            },
+            {
+              "id": 25,
+              "owner": 2,
+              "type": "spearman",
+              "x": 130,
+              "y": 208
+            },
+            {
+              "id": 26,
+              "owner": 2,
+              "type": "spearman",
+              "x": 132,
+              "y": 213
+            },
+            {
+              "id": 28,
+              "owner": 2,
+              "type": "horse_archer",
+              "x": 144,
+              "y": 203
+            },
+            {
+              "id": 30,
+              "owner": 2,
+              "type": "horse_archer",
+              "x": 140,
+              "y": 213
+            },
+            {
+              "id": 32,
+              "owner": 2,
+              "type": "horse_archer",
+              "x": 139,
+              "y": 213
+            },
+            {
+              "id": 34,
+              "owner": 2,
+              "type": "horse_archer",
+              "x": 138,
+              "y": 203
+            },
+            {
+              "id": 42,
+              "owner": 2,
+              "type": "spearman",
+              "x": 136,
+              "y": 207
+            },
+            {
+              "id": 43,
+              "owner": 2,
+              "type": "spearman",
+              "x": 135,
+              "y": 207
+            },
+            {
+              "id": 44,
+              "owner": 2,
+              "type": "spearman",
+              "x": 137,
+              "y": 207
+            },
+            {
+              "id": 46,
+              "owner": 2,
+              "type": "horse_archer",
+              "x": 137,
+              "y": 203
+            }
+          ]
+        }
+      },
+      "attack": {
+        "path": "../replay/attack.webp",
+        "order_seq": 671,
+        "snapshots": [
+          {
+            "tick": 2600,
+            "verified_slices": 13,
+            "units": [
+              {
+                "id": 4,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 195,
+                "y": 175
+              },
+              {
+                "id": 10,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 195,
+                "y": 173
+              },
+              {
+                "id": 20,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 196,
+                "y": 174
+              },
+              {
+                "id": 21,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 194,
+                "y": 176
+              },
+              {
+                "id": 22,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 196,
+                "y": 176
+              },
+              {
+                "id": 28,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 193,
+                "y": 175
+              },
+              {
+                "id": 30,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 197,
+                "y": 175
+              },
+              {
+                "id": 32,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 195,
+                "y": 172
+              },
+              {
+                "id": 34,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 193,
+                "y": 173
+              },
+              {
+                "id": 46,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 197,
+                "y": 173
+              },
+              {
+                "id": 47,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 195,
+                "y": 177
+              },
+              {
+                "id": 49,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 193,
+                "y": 177
+              },
+              {
+                "id": 51,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 195,
+                "y": 175
+              },
+              {
+                "id": 63,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 194,
+                "y": 174
+              },
+              {
+                "id": 69,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 193,
+                "y": 172
+              },
+              {
+                "id": 71,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 192,
+                "y": 176
+              },
+              {
+                "id": 73,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 195,
+                "y": 175
+              },
+              {
+                "id": 79,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 198,
+                "y": 174
+              },
+              {
+                "id": 81,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 198,
+                "y": 176
+              },
+              {
+                "id": 84,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 196,
+                "y": 173
+              },
+              {
+                "id": 85,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 180,
+                "y": 174
+              },
+              {
+                "id": 93,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 195,
+                "y": 176
+              },
+              {
+                "id": 104,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 195,
+                "y": 174
+              },
+              {
+                "id": 110,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 196,
+                "y": 174
+              },
+              {
+                "id": 117,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 195,
+                "y": 176
+              },
+              {
+                "id": 120,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 197,
+                "y": 173
+              },
+              {
+                "id": 123,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 194,
+                "y": 176
+              },
+              {
+                "id": 125,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 193,
+                "y": 176
+              }
+            ]
+          },
+          {
+            "tick": 4400,
+            "verified_slices": 22,
+            "units": [
+              {
+                "id": 3,
+                "owner": 1,
+                "type": "lord",
+                "x": 266,
+                "y": 198
+              },
+              {
+                "id": 14,
+                "owner": 1,
+                "type": "arabian_archer",
+                "x": 261,
+                "y": 195
+              },
+              {
+                "id": 33,
+                "owner": 1,
+                "type": "arabian_archer",
+                "x": 264,
+                "y": 195
+              },
+              {
+                "id": 68,
+                "owner": 1,
+                "type": "arabian_archer",
+                "x": 262,
+                "y": 195
+              },
+              {
+                "id": 90,
+                "owner": 1,
+                "type": "arabian_archer",
+                "x": 264,
+                "y": 195
+              },
+              {
+                "id": 155,
+                "owner": 1,
+                "type": "arabian_archer",
+                "x": 263,
+                "y": 195
+              },
+              {
+                "id": 159,
+                "owner": 1,
+                "type": "arabian_archer",
+                "x": 265,
+                "y": 195
+              },
+              {
+                "id": 161,
+                "owner": 1,
+                "type": "arabian_archer",
+                "x": 261,
+                "y": 196
+              },
+              {
+                "id": 4,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 255,
+                "y": 187
+              },
+              {
+                "id": 10,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 254,
+                "y": 186
+              },
+              {
+                "id": 20,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 256,
+                "y": 186
+              },
+              {
+                "id": 21,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 254,
+                "y": 188
+              },
+              {
+                "id": 22,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 256,
+                "y": 188
+              },
+              {
+                "id": 28,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 253,
+                "y": 187
+              },
+              {
+                "id": 30,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 232,
+                "y": 170
+              },
+              {
+                "id": 32,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 257,
+                "y": 187
+              },
+              {
+                "id": 34,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 255,
+                "y": 185
+              },
+              {
+                "id": 46,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 253,
+                "y": 185
+              },
+              {
+                "id": 47,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 257,
+                "y": 185
+              },
+              {
+                "id": 49,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 255,
+                "y": 189
+              },
+              {
+                "id": 51,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 253,
+                "y": 189
+              },
+              {
+                "id": 63,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 257,
+                "y": 189
+              },
+              {
+                "id": 69,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 252,
+                "y": 186
+              },
+              {
+                "id": 71,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 252,
+                "y": 188
+              },
+              {
+                "id": 73,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 258,
+                "y": 186
+              },
+              {
+                "id": 79,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 258,
+                "y": 188
+              },
+              {
+                "id": 81,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 254,
+                "y": 184
+              },
+              {
+                "id": 84,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 256,
+                "y": 184
+              },
+              {
+                "id": 85,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 252,
+                "y": 184
+              },
+              {
+                "id": 93,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 258,
+                "y": 184
+              },
+              {
+                "id": 104,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 254,
+                "y": 190
+              },
+              {
+                "id": 110,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 256,
+                "y": 190
+              },
+              {
+                "id": 117,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 252,
+                "y": 190
+              },
+              {
+                "id": 120,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 258,
+                "y": 190
+              },
+              {
+                "id": 123,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 251,
+                "y": 187
+              },
+              {
+                "id": 125,
+                "owner": 2,
+                "type": "horse_archer",
+                "x": 251,
+                "y": 185
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "provenance": {
+    "league": "Settings recorded in the launch command.",
+    "recorded_start": "Fields match across all 12 match start records.",
+    "featured_match": "Selected entries from the original referee log.",
+    "unverified": [
+      "exact runner revision at launch",
+      "live provider routing and model snapshots",
+      "original per-model price table"
+    ],
+    "replayed_observation": "Seat 2 state after replaying the first slice. The slice fingerprint and tick matched the original referee log."
+  },
+  "gameplay_illustration": {
+    "path": "../replay/saladin-approach.webp",
+    "source": "saladin-rush.mp4",
+    "video_timestamp_seconds": 17,
+    "scope": "Separate Stronghold Bench skirmish against Saladin."
+  }
+}

@@ -1,32 +1,37 @@
-import { ArrowUpRight } from "@phosphor-icons/react";
-import { Reveal } from "./ui/Reveal";
+import { BrandMark } from "./BrandMark";
 import { ContactForm } from "./ContactForm";
 
 export function Footer() {
   return (
-    <footer id="company">
+    <footer id="contact">
       <div className="shell">
-        <Reveal className="contact-panel">
-          <div>
-            <h2>Still tracking a game in screenshots or spreadsheets?</h2>
+        <div className="contact-panel">
+          <div className="contact-intro">
+            <h2>Contact</h2>
+            <p>
+              Sponsor a multi-seed benchmark run, propose a model for the next slate, or talk to us
+              about building an evaluation on your game.
+            </p>
+            <p className="contact-direct">
+              Or email <a href="mailto:team@dynastycentral.gg">team@dynastycentral.gg</a>.
+            </p>
           </div>
-          <div className="contact-copy">
-            <p>Tell us how your community handles it today. We’re interested in the workflows players have built because the game itself stops short.</p>
-            <ContactForm />
-            <div className="contact-actions">
-              <a className="text-link" href="https://dynastycentral.gg">Explore Dynasty Central <ArrowUpRight size={14} aria-hidden="true" /></a>
-            </div>
-          </div>
-        </Reveal>
+          <ContactForm />
+        </div>
 
         <div className="footer-row">
           <div>
-            <a className="brand" href="#top"><span className="brand-mark" aria-hidden="true"><span /></span><span>Practice Mode Labs</span></a>
-            <p>Independent software company in North Carolina</p>
+            <a className="brand" href="#top">
+              <BrandMark size={20} />
+              <span>Practice Mode Labs</span>
+            </a>
+            <p>Practice Mode Labs LLC · North Carolina</p>
           </div>
           <nav aria-label="Footer navigation">
+            <a href="/stronghold-bench/">Stronghold Bench</a>
+            <a href="/blog/stronghold-bench/">Pilot post</a>
+            <a href="https://github.com/smwitkowski/stronghold-bench">GitHub</a>
             <a href="https://dynastycentral.gg">Dynasty Central</a>
-            <a href="#company">Share a workflow</a>
           </nav>
           <p>© 2026 Practice Mode Labs LLC</p>
         </div>

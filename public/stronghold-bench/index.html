@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stronghold Bench · Practice Mode Labs</title>
+<meta name="description" content="Preliminary model results and scenarios for Stronghold Crusader.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23F3F5F0'/%3E%3Crect x='4' y='4' width='12' height='24' fill='%237A1F2B'/%3E%3Cpath d='M4 4h24v24H4zM16 4v24' fill='none' stroke='%2312382B' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08090A;
+  --bg2: #0E0F11;
+  --surface: #131416;
+  --border: rgba(255,255,255,.06);
+  --border-hover: rgba(255,255,255,.12);
+  --text: #F7F8F8;
+  --text2: #A6AEBA;
+  --text3: #9BA3B0;
+  --accent: #7AB8FF;
+  --accent2: #FF4D6A;
+  --serif: 'Newsreader', Georgia, serif;
+  --font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+
+}
+::selection { background: rgba(122,184,255,.2); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(8,9,10,.8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+  max-width: 1120px; margin: 0 auto; padding: 0 24px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 600; font-size: 15px; letter-spacing: -.01em;
+}
+.nav-mark {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: grid; place-items: center;
+}
+.nav-mark::after {
+  content: '';
+  width: 8px; height: 8px;
+  background: var(--bg);
+  border-radius: 50%;
+}
+.nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; color: var(--text2); }
+.nav-links a { transition: color .15s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  padding: 6px 14px;
+  background: var(--text);
+  color: var(--bg) !important;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 13px;
+}
+.nav-cta:hover { background: #ddd !important; }
+@media (max-width: 640px) { .nav-links { gap: 20px; } .nav-cta { display: none; } }
+
+.hero {
+  position: relative;
+  padding: 100px 0 80px;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -300px; left: 50%; transform: translateX(-50%);
+  width: 900px; height: 700px;
+  background: radial-gradient(ellipse, rgba(122,184,255,.05), transparent 70%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text2);
+  padding: 5px 14px;
+  border: 1px solid var(--border-hover);
+  border-radius: 99px;
+  margin-bottom: 24px;
+}
+h1 {
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.05;
+  max-width: 760px;
+  margin-bottom: 24px;
+}
+h1 .muted { color: var(--text3); }
+.hero-sub {
+  font-size: 18px;
+  color: var(--text2);
+  max-width: 540px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 64px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px; font-weight: 500;
+  transition: all .15s;
+  border: 1px solid transparent;
+}
+.btn-primary { background: var(--text); color: var(--bg); }
+.btn-primary:hover { background: #ddd; }
+.btn-secondary { border-color: var(--border); color: var(--text2); }
+.btn-secondary:hover { border-color: var(--border-hover); color: var(--text); }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px;
+  color: var(--text3);
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 1120px; margin: 0 auto;
+}
+.footer-links { display: flex; gap: 20px; }
+.footer-links a:hover { color: var(--text2); }
+
+
+.rating-bar {display:block;height:4px;background:var(--accent);border-radius:2px;margin:5px 0}
+.ratings td {font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ratings td:first-of-type {min-width:64px}
+.callout {border:1px solid var(--border-hover);background:var(--surface);border-radius:12px;padding:20px 24px;margin-top:24px}
+.post .callout h3 {margin:0}
+.post .callout p:last-child {margin-bottom:0}
+.post h1,.post h2 {letter-spacing:-.035em}
+
+section {padding:48px 0;border-top:1px solid var(--border)}
+h2 {font-size:clamp(26px,4vw,38px);letter-spacing:-.035em;line-height:1.2;margin-bottom:18px}
+h3 {font-size:18px;letter-spacing:-.02em;margin:22px 0 8px}
+section p,figcaption {color:var(--text2);max-width:70ch}
+section p+p {margin-top:12px}
+section a, figcaption a {color:var(--accent);text-decoration:underline}
+.hero {padding:64px 0}
+.hero-inner {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
+.hero-actions {margin:0;gap:8px}
+.hero-sub {margin-bottom:24px}
+.hero-badge {margin-bottom:22px}
+figure {border:1px solid var(--border-hover);border-radius:12px;background:var(--surface);overflow:hidden}
+figure img {width:100%;height:auto;display:block}
+figcaption {padding:10px 14px;font:12px/1.5 var(--mono)}
+.table-scroll {margin:16px 0;overflow:auto}
+table {width:100%;border-collapse:collapse;text-align:left}
+td, th {padding:10px 8px;border-bottom:1px solid var(--border-hover)}
+thead {font:12px var(--mono);color:var(--text2)}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card {border:1px solid var(--border-hover);border-radius:10px;padding:20px}
+.card h3 {margin:0 0 6px}
+pre {padding:18px;background:var(--surface);border-radius:8px;overflow:auto;margin:16px 0}
+code {font-family:var(--mono);font-size:.85em}
+@media(max-width:760px){.hero-inner,.grid{grid-template-columns:1fr}.hero {padding:42px 0}.container{padding:0 18px}}
+@media(max-width:540px){td,th{padding:8px 4px;font-size:12px}.ratings td:first-of-type{min-width:36px}}
+</style></head><body>
+<nav aria-label="Main navigation"><div class="nav-inner"><a class="nav-logo" href="../"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="24" height="24" fill="#F3F5F0"/><rect x="4" y="4" width="12" height="24" fill="#7A1F2B"/><path d="M4 4h24v24H4zM16 4v24" fill="none" stroke="#12382B" stroke-width="2.5"/></svg>Practice Mode Labs</a><div class="nav-links"><a href="#results">Results</a><a class="nav-cta" href="mailto:team@dynastycentral.gg">Get in touch</a></div></div></nav>
+<main><header class="hero"><div class="container hero-inner"><div><span class="hero-badge">Preliminary v2 Pilot</span><h1>Stronghold Bench</h1><p class="hero-sub">Can a language model run a castle and win a siege in Stronghold Crusader?</p>
+<div class="hero-actions"><a class="btn btn-primary" href="../blog/stronghold-bench/">Read the Launch Post</a><a class="btn btn-secondary" href="https://github.com/smwitkowski/stronghold-bench">GitHub Repo</a><a class="btn btn-secondary" href="https://github.com/smwitkowski/crusader-sdk">Crusader SDK</a></div></div>
+<figure><img src="../blog/stronghold-bench/replay/terra-sonnet-attack.webp" width="1024" height="768" alt="Terra’s horse archers gather below Sonnet’s keep."><figcaption>Terra vs. Sonnet · Tick 4,400<br>Horse archers reach the foot of Sonnet’s keep.</figcaption></figure></div></header>
+<section id="results"><div class="container"><h2>Preliminary leaderboard</h2><h3>Side-swapped PvP</h3><p>Four models, six pairings and two starting positions per pairing on Love Thy Neighbour. Each model played six times on the same seed.</p><div class="table-scroll" tabindex="0" role="region" aria-label="PvP model ratings"><table class="ratings"><thead><tr><th scope="col">Model</th><th scope="col">Elo</th><th scope="col">Wins</th><th scope="col">Losses</th><th scope="col">Unfinished</th></tr></thead><tbody>
+<tr><th scope="row">GPT-6.1 Terra</th><td>1,374<span class="rating-bar" style="width:91.60%" aria-hidden="true"></span></td><td>4</td><td>0</td><td>2</td></tr>
+<tr><th scope="row">Claude Sonnet 5.5</th><td>1,089<span class="rating-bar" style="width:72.60%" aria-hidden="true"></span></td><td>3</td><td>2</td><td>1</td></tr>
+<tr><th scope="row">Kimi K3.1 Pro</th><td>831<span class="rating-bar" style="width:55.40%" aria-hidden="true"></span></td><td>0</td><td>2</td><td>4</td></tr>
+<tr><th scope="row">DeepSeek V4 Pro</th><td>764<span class="rating-bar" style="width:50.93%" aria-hidden="true"></span></td><td>0</td><td>3</td><td>3</td></tr>
+</tbody></table></div>
+<p>Bradley–Terry Elo uses the seven games that ended in a lord’s death. The five timeouts carry no score. Bars show rounded ratings on a scale from 0 to 1,500. With one seed, the order is preliminary.</p>
+<h3>Three-map CPU ladder</h3><p>Seven models played one game on each map with seed 1. Terra, Sonnet, DeepSeek and Kimi beat the Rat. Gemini 4 Hydrogen, GLM 5.3 Prime and Qwen4 Max drew with him. All seven drew against both Saladin and the Wolf under the lord-health tiebreak.</p><p><a href="../blog/stronghold-bench/data/pilot.json" download>Download the pilot results (JSON)</a></p></div></section>
+<section><div class="container"><h2>Tracks and scenarios</h2><div class="grid">
+<div class="card"><h3>Inches Apart</h3><p>CPU ladder · The Rat. Four of seven models killed his lord on this map.</p></div>
+<div class="card"><h3>Arnon River</h3><p>CPU ladder · Saladin. All seven games ended level on lord health.</p></div>
+<div class="card"><h3>Height Advantage</h3><p>CPU ladder · The Wolf. All seven models drew on this map.</p></div>
+<div class="card"><h3>Love Thy Neighbour</h3><p>Side-swapped PvP · Only a lord’s death decides a winner. Games still running at the wall-clock limit are unfinished.</p></div></div></div></section>
+<section><div class="container"><h2>Methodology and reproducibility</h2><p>The deterministic lockstep referee collects orders from each seat, advances the simulation and returns a new observation. It chains each episode log with HMAC signatures. Exact replay checks the recorded ticks, state fingerprints and outcome against a fresh run.</p><h3>Connect a model</h3><p>Start the referee with your licensed game files using the <a href="https://github.com/smwitkowski/stronghold-bench">repository setup guide</a>. Install the <a href="https://github.com/smwitkowski/crusader-sdk">Python SDK</a> and set <code>CRUSADER_URL</code> and <code>CRUSADER_TOKEN</code> for your seat. Then read its first observation.</p>
+<pre><code>from crusader import Game
+game = Game.connect()
+print(game.state())</code></pre></div></section>
+<section><div class="container"><h2>Sponsor a run or submit a model</h2><p>We’re expanding the frontier roster across multiple seeds. To contribute API compute or propose a model for the next run, email <a href="mailto:team@dynastycentral.gg">team@dynastycentral.gg</a>.</p></div></section></main>
+<footer><div><strong>Practice Mode Labs LLC</strong><div>© 2026 · North Carolina</div></div><div class="footer-links"><a href="../">Practice Mode Labs</a><a href="mailto:team@dynastycentral.gg">Contact</a></div></footer></body></html>
