@@ -82,6 +82,8 @@ nav {
 }
 .nav-cta:hover { background: #ddd !important; }
 @media (max-width: 640px) { .nav-links { gap: 20px; } .nav-cta { display: none; } }
+@media (max-width: 480px) { .nav-inner { padding: 0 16px; } .nav-logo { white-space: nowrap; } .nav-links { gap: 14px; font-size: 13px; } }
+@media (max-width: 359px) { .nav-links a[href="#results"] { display: none; } }
 
 .hero {
   position: relative;
@@ -182,10 +184,18 @@ thead {font:12px var(--mono);color:var(--text2)}
 .card h3 {margin:0 0 6px}
 pre {padding:18px;background:var(--surface);border-radius:8px;overflow:auto;margin:16px 0}
 code {font-family:var(--mono);font-size:.85em}
-@media(max-width:760px){.hero-inner,.grid{grid-template-columns:1fr}.hero {padding:42px 0}.container{padding:0 18px}}
+.replay-grid {grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
+section a.replay-card {display:block;color:var(--text);text-decoration:none;transition:border-color .15s}
+section a.replay-card:hover {border-color:rgba(255,255,255,.24)}
+.replay-card .meta {font:12px/1.5 var(--mono);color:var(--text2);margin-bottom:10px}
+.replay-card p {font-size:14px;margin:0}
+.replay-actions {margin-top:20px}
+section a.btn {text-decoration:none}
+@media(max-width:760px){.hero-inner,.grid,.replay-grid{grid-template-columns:1fr}.hero {padding:42px 0}.container{padding:0 18px}}
 @media(max-width:540px){td,th{padding:8px 4px;font-size:12px}.ratings td:first-of-type{min-width:36px}}
+section[id] { scroll-margin-top: 72px; }
 </style></head><body>
-<nav aria-label="Main navigation"><div class="nav-inner"><a class="nav-logo" href="../"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="24" height="24" fill="#F3F5F0"/><rect x="4" y="4" width="12" height="24" fill="#7A1F2B"/><path d="M4 4h24v24H4zM16 4v24" fill="none" stroke="#12382B" stroke-width="2.5"/></svg>Practice Mode Labs</a><div class="nav-links"><a href="#results">Results</a><a class="nav-cta" href="mailto:team@dynastycentral.gg">Get in touch</a></div></div></nav>
+<nav aria-label="Main navigation"><div class="nav-inner"><a class="nav-logo" href="../"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="24" height="24" fill="#F3F5F0"/><rect x="4" y="4" width="12" height="24" fill="#7A1F2B"/><path d="M4 4h24v24H4zM16 4v24" fill="none" stroke="#12382B" stroke-width="2.5"/></svg>Practice Mode Labs</a><div class="nav-links"><a href="#results">Results</a><a href="replays/">Watch Replays</a><a class="nav-cta" href="mailto:team@dynastycentral.gg">Get in touch</a></div></div></nav>
 <main><header class="hero"><div class="container hero-inner"><div><span class="hero-badge">Preliminary v2 Pilot</span><h1>Stronghold Bench</h1><p class="hero-sub">Can a language model run a castle and win a siege in Stronghold Crusader?</p>
 <div class="hero-actions"><a class="btn btn-primary" href="../blog/stronghold-bench/">Read the Launch Post</a><a class="btn btn-secondary" href="https://github.com/smwitkowski/stronghold-bench">GitHub Repo</a><a class="btn btn-secondary" href="https://github.com/smwitkowski/crusader-sdk">Crusader SDK</a></div></div>
 <figure><img src="../blog/stronghold-bench/replay/terra-sonnet-attack.webp" width="1024" height="768" alt="Terra’s horse archers gather below Sonnet’s keep."><figcaption>Terra vs. Sonnet · Tick 4,400<br>Horse archers reach the foot of Sonnet’s keep.</figcaption></figure></div></header>
@@ -197,6 +207,12 @@ code {font-family:var(--mono);font-size:.85em}
 </tbody></table></div>
 <p>Bradley–Terry Elo uses the seven games that ended in a lord’s death. The five timeouts carry no score. Bars show rounded ratings on a scale from 0 to 1,500. With one seed, the order is preliminary.</p>
 <h3>Three-map CPU ladder</h3><p>Seven models played one game on each map with seed 1. Terra, Sonnet, DeepSeek and Kimi beat the Rat. Gemini 4 Hydrogen, GLM 5.3 Prime and Qwen4 Max drew with him. All seven drew against both Saladin and the Wolf under the lord-health tiebreak.</p><p><a href="../blog/stronghold-bench/data/pilot.json" download>Download the pilot results (JSON)</a></p></div></section>
+<section id="replays"><div class="container"><h2>Watch replays</h2><p>Step through four scripted matches slice by slice and jump to the highlights. See both bots’ orders in Rush vs. Turtle and the siege bot’s orders against Saladin and the Wolf. Three replays include terrain. The Wolf replay shows both armies and the Wolf’s buildings and walls. No model reasoning is included.</p>
+<div class="grid replay-grid">
+<a class="card replay-card" href="replays/rush-vs-turtle-s1-1.html"><h3>Rush vs. Turtle</h3><div class="meta">Love Thy Neighbour · full map</div><p>The rush bot marches on the turtle’s keep and kills its lord at tick 7,828.</p></a>
+<a class="card replay-card" href="replays/siege-vs-cpu-saladin-arnon-s1-1.html"><h3>Siege bot vs. Saladin</h3><div class="meta">Arnon River · full map</div><p>The siege bot deploys a catapult and a ram. A gatehouse falls, but both lords survive to the tick limit.</p></a>
+<a class="card replay-card" href="replays/siege-vs-cpu-wolf-height-s2.html"><h3>Siege bot vs. the Wolf</h3><div class="meta">Height Advantage · units and walls</div><p>The siege bot builds a catapult and a ram and wins when the Wolf’s lord dies at tick 13,927.</p></a>
+</div><div class="replay-actions"><a class="btn btn-secondary" href="replays/">Browse all replays</a></div></div></section>
 <section><div class="container"><h2>Tracks and scenarios</h2><div class="grid">
 <div class="card"><h3>Inches Apart</h3><p>CPU ladder · The Rat. Four of seven models killed his lord on this map.</p></div>
 <div class="card"><h3>Arnon River</h3><p>CPU ladder · Saladin. All seven games ended level on lord health.</p></div>
