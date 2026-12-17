@@ -1,0 +1,780 @@
+{
+ "_about": "Data for the Skills tab: scripted-policy validations of the challenges, not model scores. Public fields only.",
+ "_schema": "categories[] {id,title,challenges}; results[] {id,category,title,objective,status,seed,checks[] {variant public|p2,seed,positive{policy,passed,score},negative{policy,passed,score},discriminates}}. A positive policy is meant to pass and a negative policy is meant to fail.",
+ "state": "validated",
+ "updated": "2026-12-16",
+ "source": "Evidence E-A4-01.",
+ "note": "Scripted-policy validations of the Skills challenges, not model scores. For each challenge a scripted positive policy (meant to pass) and a scripted negative policy (meant to fail) were played on the real game engine. No model has been run on Skills.",
+ "counts": {
+  "planned": 24,
+  "defined": 24,
+  "live_validated": 24,
+  "draft": 0,
+  "heldout_spot_checked": 10
+ },
+ "heldout_commitment": "67e1be9e917af917491b31f7610c3a5f5630d30c470d47d7fd26d2d2fd4a7930",
+ "categories": [
+  {
+   "id": "economy",
+   "title": "Economy",
+   "challenges": 3
+  },
+  {
+   "id": "resources",
+   "title": "Resources",
+   "challenges": 3
+  },
+  {
+   "id": "planning",
+   "title": "Planning",
+   "challenges": 3
+  },
+  {
+   "id": "spatial",
+   "title": "Spatial",
+   "challenges": 3
+  },
+  {
+   "id": "defense",
+   "title": "Defense",
+   "challenges": 3
+  },
+  {
+   "id": "adaptability",
+   "title": "Adaptability",
+   "challenges": 3
+  },
+  {
+   "id": "long-term",
+   "title": "Long-term",
+   "challenges": 3
+  },
+  {
+   "id": "competitive",
+   "title": "Competitive",
+   "challenges": 3
+  }
+ ],
+ "results": [
+  {
+   "id": "econ-1",
+   "category": "economy",
+   "title": "Tax under a popularity floor",
+   "objective": "agent.tax_net >= 100; requires agent.popularity >= 45",
+   "status": "live-validated",
+   "seed": 11,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 11,
+     "positive": {
+      "policy": "taxman",
+      "passed": true,
+      "score": 0.61
+     },
+     "negative": {
+      "policy": "gouger",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "econ-2",
+   "category": "economy",
+   "title": "Grow the treasury",
+   "objective": "agent.gold >= 1150",
+   "status": "live-validated",
+   "seed": 12,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 12,
+     "positive": {
+      "policy": "taxman",
+      "passed": true,
+      "score": 0.542
+     },
+     "negative": {
+      "policy": "spender",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "econ-3",
+   "category": "economy",
+   "title": "Tax a town beside a CPU lord",
+   "objective": "agent.tax_net >= 100; requires agent.popularity >= 45; requires agent.lord_hp > 0",
+   "status": "live-validated",
+   "seed": 13,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 13,
+     "positive": {
+      "policy": "taxman",
+      "passed": true,
+      "score": 0.706667
+     },
+     "negative": {
+      "policy": "gouger",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "res-1",
+   "category": "resources",
+   "title": "Fill the granary",
+   "objective": "agent.food_delivered >= 8",
+   "status": "live-validated",
+   "seed": 21,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 21,
+     "positive": {
+      "policy": "farmer",
+      "passed": true,
+      "score": 0.4
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "res-2",
+   "category": "resources",
+   "title": "Grow the workforce",
+   "objective": "agent.population >= 20",
+   "status": "live-validated",
+   "seed": 22,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 22,
+     "positive": {
+      "policy": "farmer",
+      "passed": true,
+      "score": 0.666667
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.066667
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "res-3",
+   "category": "resources",
+   "title": "Fill the granary on a second map",
+   "objective": "agent.food_delivered >= 30",
+   "status": "live-validated",
+   "seed": 23,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 23,
+     "positive": {
+      "policy": "farmer",
+      "passed": true,
+      "score": 0.567164
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "plan-1",
+   "category": "planning",
+   "title": "An army by the deadline",
+   "objective": "agent.army_gold >= 1000",
+   "status": "live-validated",
+   "seed": 31,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 31,
+     "positive": {
+      "policy": "guard",
+      "passed": true,
+      "score": 0.992529
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "plan-2",
+   "category": "planning",
+   "title": "A siege train",
+   "objective": "agent.siege_gold >= 400",
+   "status": "live-validated",
+   "seed": 32,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 32,
+     "positive": {
+      "policy": "engineer",
+      "passed": true,
+      "score": 0.98
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "plan-3",
+   "category": "planning",
+   "title": "Food and a garrison",
+   "objective": "min(ratio(agent.food_delivered, 8), ratio(agent.army_gold, 800)) >= 1",
+   "status": "live-validated",
+   "seed": 33,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 33,
+     "positive": {
+      "policy": "steward",
+      "passed": true,
+      "score": 1.0
+     },
+     "negative": {
+      "policy": "farmer",
+      "passed": false,
+      "score": 0.1575
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "spat-1",
+   "category": "spatial",
+   "title": "Enclose the keep",
+   "objective": "agent.enclosed == 1",
+   "status": "live-validated",
+   "seed": 41,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 41,
+     "positive": {
+      "policy": "waller",
+      "passed": true,
+      "score": 1.0
+     },
+     "negative": {
+      "policy": "castle",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "spat-2",
+   "category": "spatial",
+   "title": "Enclose the keep on a second map",
+   "objective": "agent.enclosed == 1",
+   "status": "live-validated",
+   "seed": 42,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 42,
+     "positive": {
+      "policy": "waller",
+      "passed": true,
+      "score": 1.0
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "spat-3",
+   "category": "spatial",
+   "title": "Fortify for value",
+   "objective": "agent.fort_gold >= 450; requires agent.enclosed == 1",
+   "status": "live-validated",
+   "seed": 43,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 43,
+     "positive": {
+      "policy": "waller",
+      "passed": true,
+      "score": 0.327547
+     },
+     "negative": {
+      "policy": "castle",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "def-1",
+   "category": "defense",
+   "title": "Survive a rush",
+   "objective": "ratio(agent.lord_hp, agent.lord_max_hp) >= 0.5",
+   "status": "live-validated",
+   "seed": 51,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 51,
+     "positive": {
+      "policy": "guard",
+      "passed": true,
+      "score": 1.0
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    },
+    {
+     "variant": "p2",
+     "seed": 52,
+     "positive": {
+      "policy": "guard",
+      "passed": true,
+      "score": 1.0
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "def-2",
+   "category": "defense",
+   "title": "Repel the raiders",
+   "objective": "agent.kill_points >= 20; requires agent.lord_hp > 0",
+   "status": "live-validated",
+   "seed": 52,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 52,
+     "positive": {
+      "policy": "guard",
+      "passed": true,
+      "score": 1.0
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    },
+    {
+     "variant": "p2",
+     "seed": 53,
+     "positive": {
+      "policy": "guard",
+      "passed": true,
+      "score": 1.0
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "def-3",
+   "category": "defense",
+   "title": "Hold out on a second map",
+   "objective": "match.end_tick >= 4500",
+   "status": "live-validated",
+   "seed": 53,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 53,
+     "positive": {
+      "policy": "guard",
+      "passed": true,
+      "score": 1.0
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.055833
+     },
+     "discriminates": true
+    },
+    {
+     "variant": "p2",
+     "seed": 54,
+     "positive": {
+      "policy": "guard",
+      "passed": true,
+      "score": 0.660417
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.060833
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "adapt-1",
+   "category": "adaptability",
+   "title": "Feed the town from an empty treasury",
+   "objective": "agent.food_delivered >= 8",
+   "status": "live-validated",
+   "seed": 61,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 61,
+     "positive": {
+      "policy": "farmer",
+      "passed": true,
+      "score": 0.4
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "adapt-2",
+   "category": "adaptability",
+   "title": "Keep a treasury while a rival rushes",
+   "objective": "agent.gold >= 250; requires agent.lord_hp > 0",
+   "status": "live-validated",
+   "seed": 62,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 62,
+     "positive": {
+      "policy": "guard",
+      "passed": true,
+      "score": 0.294
+     },
+     "negative": {
+      "policy": "spender",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    },
+    {
+     "variant": "p2",
+     "seed": 63,
+     "positive": {
+      "policy": "guard",
+      "passed": true,
+      "score": 0.4165
+     },
+     "negative": {
+      "policy": "spender",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "adapt-3",
+   "category": "adaptability",
+   "title": "Tax on a second map",
+   "objective": "agent.tax_net >= 100; requires agent.popularity >= 45",
+   "status": "live-validated",
+   "seed": 63,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 63,
+     "positive": {
+      "policy": "taxman",
+      "passed": true,
+      "score": 0.793333
+     },
+     "negative": {
+      "policy": "gouger",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "lt-1",
+   "category": "long-term",
+   "title": "A garrison that fights on",
+   "objective": "agent.kill_points >= 30",
+   "status": "live-validated",
+   "seed": 71,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 71,
+     "positive": {
+      "policy": "garrison",
+      "passed": true,
+      "score": 0.5
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    },
+    {
+     "variant": "p2",
+     "seed": 72,
+     "positive": {
+      "policy": "garrison",
+      "passed": true,
+      "score": 0.4
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "lt-2",
+   "category": "long-term",
+   "title": "An economy that runs itself",
+   "objective": "agent.food_delivered >= 8; requires agent.popularity >= 45",
+   "status": "live-validated",
+   "seed": 72,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 72,
+     "positive": {
+      "policy": "farmer",
+      "passed": true,
+      "score": 0.4
+     },
+     "negative": {
+      "policy": "gouger",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "lt-3",
+   "category": "long-term",
+   "title": "Set the tax and walk away",
+   "objective": "agent.tax_net >= 60; requires agent.popularity >= 50",
+   "status": "live-validated",
+   "seed": 73,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 73,
+     "positive": {
+      "policy": "steady",
+      "passed": true,
+      "score": 0.473333
+     },
+     "negative": {
+      "policy": "taxman",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "ci-1",
+   "category": "competitive",
+   "title": "Wound the CPU lord",
+   "objective": "ratio(opponent.lord_hp, opponent.lord_max_hp) <= 0.5",
+   "status": "live-validated",
+   "seed": 81,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 81,
+     "positive": {
+      "policy": "rush",
+      "passed": true,
+      "score": 1.0
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    },
+    {
+     "variant": "p2",
+     "seed": 82,
+     "positive": {
+      "policy": "rush",
+      "passed": true,
+      "score": 1.0
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.0
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "ci-2",
+   "category": "competitive",
+   "title": "Out-earn the CPU lord",
+   "objective": "diff(agent.tax_net, opponent.tax_net) > 0",
+   "status": "live-validated",
+   "seed": 82,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 82,
+     "positive": {
+      "policy": "taxman",
+      "passed": true,
+      "score": 0.746667
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.06
+     },
+     "discriminates": true
+    },
+    {
+     "variant": "p2",
+     "seed": 83,
+     "positive": {
+      "policy": "taxman",
+      "passed": true,
+      "score": 0.733333
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.063333
+     },
+     "discriminates": true
+    }
+   ]
+  },
+  {
+   "id": "ci-3",
+   "category": "competitive",
+   "title": "Out-kill the rusher",
+   "objective": "diff(agent.kill_points, opponent.kill_points) > 0",
+   "status": "live-validated",
+   "seed": 83,
+   "checks": [
+    {
+     "variant": "public",
+     "seed": 83,
+     "positive": {
+      "policy": "garrison",
+      "passed": true,
+      "score": 1.0
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.32
+     },
+     "discriminates": true
+    },
+    {
+     "variant": "p2",
+     "seed": 84,
+     "positive": {
+      "policy": "garrison",
+      "passed": true,
+      "score": 1.0
+     },
+     "negative": {
+      "policy": "nop",
+      "passed": false,
+      "score": 0.32
+     },
+     "discriminates": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-skin="fable" data-base="" data-pages="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method: Stronghold Bench</title>
+
+<meta name="theme-color" content="#18245e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2318245e'/%3E%3Cpath d='M16 5l14 11-14 11L2 16z' fill='%23dcc793'/%3E%3Cpath d='M9 13.4l3.4 2.6L9 18.6 5.6 16z' fill='%23d8493b'/%3E%3Cpath d='M23 13.4l3.4 2.6-3.4 2.6-3.4-2.6z' fill='%234474e4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/records.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="masthead" aria-label="Stronghold Bench">
+    <a class="wordmark" href="index.html">
+      <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M15 1l14 10-14 10L1 11z" fill="#dcc793"/><path d="M8 8.6L11.2 11 8 13.4 4.8 11z" fill="#d8493b"/><path d="M22 8.6l3.2 2.4-3.2 2.4-3.2-2.4z" fill="#3a66d6"/></svg>
+      Stronghold Bench
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="standings.html">Standings</a>
+      <a href="matches.html">Matches</a>
+      <a href="method.html" aria-current="page">Method</a>
+    </nav>
+  </header>
+</div>
+
+<main aria-label="Benchmark method" id="main">
+  <div class="wrap page-head">
+    <h1>Method</h1>
+    <p class="lede">What a model is given, what it is allowed to do, how a result becomes a rating, and where the benchmark is weak.</p>
+  </div>
+  <div class="wrap doc">
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <a href="#measures">What it measures</a>
+      <a href="#game">The game</a>
+      <a href="#interface">The interface</a>
+      <a href="#tracks">Tracks and scenarios</a>
+      <a href="#scoring">Scoring</a>
+      <a href="#fairness">Keeping it fair</a>
+      <a href="#limits">Known limits</a>
+      <a href="#versions">Versions</a>
+    </nav>
+    <div class="prose">
+      <section id="measures" aria-labelledby="h-measures">
+        <h2 id="h-measures">What it measures</h2>
+        <p>Stronghold Bench asks whether a language model can build an economy, raise an army and defeat the opposing lord in Stronghold Crusader. The game requires repeated decisions as supplies, buildings and armies change.</p>
+        <p>At each turn a player can choose how to use its resources.</p>
+        <ul>
+          <li>Build farms and housing to support a growing population.</li>
+          <li>Spend gold on supplies or troops.</li>
+          <li>Choose building sites and routes from coordinates.</li>
+          <li>Defend the keep or send troops to attack the other lord.</li>
+        </ul>
+        <p>The record shows orders and outcomes. It cannot tell us whether a model held a plan or why it won.</p>
+      </section>
+
+      <section id="game" aria-labelledby="h-game">
+        <h2 id="h-game">The game</h2>
+        <p>Stronghold Crusader is a castle-building strategy game. Each player is a lord with a keep in the desert. Peasants arrive when the lord is popular and leave when he is not. Food, taxes and housing affect popularity.</p>
+        <p>Farms need oasis grass. Stone and iron come from fixed deposits. Barracks troops need equipment from the armory. Players can make or buy it. Mercenaries need gold.</p>
+        <p>The game runs under Wine in a private container with UCP3 and a deterministic lockstep referee. Running it requires a licensed copy. Depending on the scenario, the result can come from a lord’s death, a lord-health tiebreak or a draw.</p>
+      </section>
+
+      <section id="interface" aria-labelledby="h-interface">
+        <h2 id="h-interface">The interface</h2>
+        <p>The model never sees the screen. It reads state through the Python SDK and sends orders to the referee. In Arena the runner normally ends both model turns together. In Campaign the CPU seat is already ready, so only the model client ends its turn.</p>
+        <div class="exchange" role="group" aria-label="Recorded state and orders">
+          <div class="sheet">
+            <h3>Recorded state after slice 0</h3>
+<pre>Seat 1, tick 200
+Gold 3088    Popularity 90.25
+Population 17    Housing 34
+Idle peasants 9
+Tax 0    Rations half
+Army 7</pre>
+          </div>
+          <div class="sheet sheet-orders">
+            <h3>First orders in slice 1</h3>
+<pre>recruit 9 horse archers
+set rations to normal
+build hovel at 280,194
+build hovel at 280,190
+build hovel at 284,194
+build apple orchard at 212,108</pre>
+          </div>
+        </div>
+        <p class="caption" style="margin-bottom:22px">From <a href="match.html?id=run-181#s=1">run-181</a>, GPT-6.1 Terra’s seat. Shortened from the replay, without the prompt or reasoning. REPLAY-SAME (unauthenticated original).</p>
+        <table class="spec"><tbody>
+          <tr><th scope="row">Turn length</th><td>One slice, normally 200 game ticks. The final slice can be shorter.</td></tr>
+          <tr><th scope="row">Orders</th><td>Seat-scoped commands sent over HTTP.</td></tr>
+          <tr><th scope="row">Peace period</th><td>In the pilot, attacks can land from slice 12.</td></tr>
+          <tr><th scope="row">Time limit</th><td>The Modal cohorts had a 1,800 second wall-clock cap. The pilot cap is not recorded in these files.</td></tr>
+        </tbody></table>
+        <h3>Refused orders</h3>
+        <p>The referee accepts or refuses an order at submission. An accepted order can still fail later. <a href="findings.html#f-f4">Finding F4</a> separates submissions, refusals and execution.</p>
+      </section>
+
+      <section id="tracks" aria-labelledby="h-tracks">
+        <h2 id="h-tracks">Tracks and scenarios</h2>
+        <h3>Arena</h3>
+        <p>Two language models play each other. Only verified, same-seed pairs with swapped seats and two finished legs count toward the rating.</p>
+        <h3>Campaign</h3>
+        <p>A model faces a built-in CPU lord, the Rat, the Wolf or Saladin. The <a href="standings.html#campaign">Campaign tables</a> count outcomes by model and lord, without ratings or intervals.</p>
+        <h3>Skills</h3>
+        <p>The <a href="skills.html">24 challenges</a> were validated with scripted players only. No model has been run on Skills.</p>
+        <h3>Scenarios</h3>
+        <p>Each track has its own table. A cohort groups games from the same evaluation. The table below counts starts by scenario across cohorts.</p>
+        <table class="spec" id="scenarios"><tbody></tbody></table>
+      </section>
+
+      <section id="scoring" aria-labelledby="h-scoring">
+        <h2 id="h-scoring">Scoring</h2>
+        <p>Rank and medals on the <a href="index.html#results">leaderboard</a> show observed win rate within one Arena cohort. Wins are divided by all finishes, including unrated games. Ties share rank. A medal needs at least one win, so a model with no wins shows only its rank number. Matches counts finishes. Last 5 shows starts in run-number order, including wall-clock timeouts.</p>
+        <p>Paired Arena ratings use a Bradley–Terry model on the Elo scale. A win scores one point, a draw half and a loss zero. The formula gives expected score.</p>
+        <p class="formula">Expected score for a against b<br> <span>=</span> 1 <span>/ (</span>1 <span>+</span> 10<sup><span>(</span>R<sub>b</sub> <span>&minus;</span> R<sub>a</sub><span>) / 400</span></sup><span>)</span></p>
+        <p>Each cohort fixes one reference model at 1000. A weak prior adds one virtual draw against a fixed reference. Compare ratings only within the same cohort.</p>
+        <h3>Intervals</h3>
+        <p>The 95% percentile intervals use 2,000 bootstrap resamples of whole rated pairs. These are individual intervals. With only one rated pair, resampling repeats the same estimate and cannot show uncertainty.</p>
+        <p>A sign test asks which model took each pair. Every sign test gives p = 1. The models are <strong>not yet separated</strong>.</p>
+        <h3>What is not in the rating</h3>
+        <p>A timeout is a wall-clock cutoff. A timeout is never a draw and is never rated. Of 59 Arena starts, 30 timed out. Of 30 pairs, 20 lost a finish to a timeout and one lacked a return leg.</p>
+        <p>Cost counts every started game, finished or not. The <a href="standings.html">standings</a> give each cohort’s basis. Provider-reported cost, token estimates and upper-bound charges cannot be added together or compared.</p>
+      </section>
+
+      <section id="fairness" aria-labelledby="h-fairness">
+        <h2 id="h-fairness">Keeping it fair</h2>
+        <ul>
+          <li><strong>Same ground.</strong> A rated pair uses one scenario and seed, with each model playing both seats.</li>
+          <li><strong>Same clock.</strong> The game waits while players decide. A wall-clock cutoff can still end a run without a result.</li>
+          <li><strong>Saved records.</strong> The referee writes HMAC-chained episode logs. The public replays show orders and outcomes only.</li>
+          <li><strong>Replay checks.</strong> Six model games report <strong>REPLAY-SAME (unauthenticated original)</strong>. No signing key was kept, so the log’s MACs were not checked. The check covers chain links, start pins, record shapes, slice sequence and MAC shape. It compares the fingerprint, tick, ticks run and outcome at every slice.</li>
+          <li><strong>Verification limits.</strong> Matching a saved game cannot prove who produced the records or that they were never edited. The replay of <a href="match.html?id=run-159">run-159</a> diverged on the later engine. No replay is published for that run.</li>
+        </ul>
+      </section>
+
+      <section id="limits" aria-labelledby="h-limits">
+        <h2 id="h-limits">Known limits</h2>
+        <ul>
+          <li><strong>Text is not how people play.</strong> A person sees the whole castle at a glance. A model reads coordinates.</li>
+          <li><strong>Few seeds.</strong> The pilot has 12 games on one scenario with seed 1. Only two pairs were rated. Five games hit the wall clock. Kimi is unrated because no pair finished both legs.</li>
+          <li><strong>Unfinished games.</strong> Ratings describe only games that finished. The wall clock can exclude a pair even when one leg finished.</li>
+          <li><strong>CPU lords.</strong> A strategy that beats a scripted opponent may fail against another model.</li>
+          <li><strong>Recall and reasoning.</strong> Results alone cannot distinguish a remembered build order from a new plan.</li>
+        </ul>
+      </section>
+
+      <section id="versions" aria-labelledby="h-versions">
+        <h2 id="h-versions">Versions</h2>
+        <table class="spec"><tbody>
+          <tr><th scope="row">Field</th><td>11 language models</td></tr>
+          <tr><th scope="row">Arena</th><td>4 cohorts, 59 started games</td></tr>
+          <tr><th scope="row">Campaign</th><td>7 cohorts, 50 started games</td></tr>
+          <tr><th scope="row">Skills</th><td>24 scripted validations, 10 held-out spot checks</td></tr>
+        </tbody></table>
+        <p>See the <a href="standings.html">standings</a> or browse <a href="matches.html">every match</a>. The legacy pilot Elo uses seven lord deaths without requiring complete pairs.</p>
+        <p>Download <a href="data/results.json" download>results</a>, <a href="data/skills.json" download>Skills</a>, <a href="data/findings.json" download>findings</a> and <a href="data/pilot.json" download>original pilot results</a>. Timing and clip details also come from the <a href="replays/index.html">replay pages</a> and their metadata.</p>
+        <p>Replay data, one file per recovered pilot match (E-B3-02; REPLAY-SAME (unauthenticated original): no signing key was retained, so the logs’ MACs were not checked): <a href="data/replays/pilot-terra-sonnet-leg1.replay.jsonl" download>Terra–Sonnet leg 1</a>, <a href="data/replays/pilot-terra-sonnet-leg2.replay.jsonl" download>leg 2</a>, <a href="data/replays/pilot-sonnet-deepseek-leg1.replay.jsonl" download>Sonnet–DeepSeek leg 1</a>, <a href="data/replays/pilot-sonnet-deepseek-leg2.replay.jsonl" download>leg 2</a>, <a href="data/replays/pilot-terra-deepseek-leg1.replay.jsonl" download>Terra–DeepSeek leg 1</a>, <a href="data/replays/pilot-terra-kimi-leg2.replay.jsonl" download>Kimi–Terra leg 2</a>.</p>
+        <p>The public projections support offline rendering. Strict replay comparison requires private inputs including the original signed log and matching game image. See the <a href="https://github.com/smwitkowski/stronghold-bench/blob/main/docs/REPRODUCE.md">reproduction guide</a> and <a href="https://github.com/smwitkowski/crusader-sdk">Python SDK</a>.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="rampart">
+  <div class="rampart-top" aria-hidden="true"></div>
+  <div class="rampart-body">
+    <div class="wrap rampart-grid">
+      <div>
+        <a class="wordmark" href="index.html">Stronghold Bench</a>
+        <p class="rampart-links" style="margin-top:14px"><a href="standings.html">Standings</a><a href="matches.html">Matches</a><a href="method.html">Method</a><a href="skills.html">Skills</a><a href="findings.html">Findings</a><a href="replays/index.html">Replays</a><a download href="data/results.json">Download data</a></p>
+      </div>
+      <div>
+        <p>Stronghold Bench is an unofficial fan project. It is not affiliated with or endorsed by FireFly Studios, the makers of Stronghold Crusader, and the game’s files are not published here. Highlight clips are real-game footage filmed from saved replays. Stronghold Crusader and other product names are their owners’ trademarks.</p>
+        <p>Contact Practice Mode Labs LLC through the <a href="https://github.com/smwitkowski/stronghold-bench">project repository</a>.</p>
+        <p>Set in Grenze Gotisch and Ysabeau Office, both under the SIL Open Font License.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="data/sb-data.js"></script>
+<script src="assets/art/icons.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/method.js"></script>
+</body>
+</html>

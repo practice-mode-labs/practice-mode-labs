@@ -1,0 +1,108 @@
+{
+ "_about": "Findings F1-F5 shown on the Stronghold Bench page. Fields are HTML strings; evidence IDs refer to the evidence index. Replay links open unauthenticated originals (REPLAY-SAME): no signing key was retained.",
+ "intro_html": "<b>Read these as descriptions, not causes.</b> Every Arena number comes from seed 1 or a handful of seeds, with one game per seat order. Nothing here says <em>why</em> a model won; it says what the logs show happened. Costs come from different bases (provider-reported, token estimates, upper-bound charges) and are never added together. A slice is one 200-tick turn; a deep link like <span class=\"mono\">#s=14</span> opens the replay at that slice.",
+ "items": [
+  {
+   "id": "F1",
+   "title": "What decided the two rated pilot pairs",
+   "lead_html": null,
+   "bullets_html": [
+    "Terra–Sonnet and Sonnet–DeepSeek were the two rated pairs (4 games, seed 1), and the same player won both legs of each. In all four games the winner's first accepted attack came at slice 12, the first slice after peace, and the loser's army collapsed.",
+    "The losers' lords fell with few attacks ordered by the loser: 11, 1, 0 and 0 accepted attacks.",
+    "Across all 12 pilot games, in all 7 finished ones the winner first attacked at slice 12 (the loser's came later, at s16, s17, s25, s32 or s41, or never: DeepSeek in runs 175 and 176). But in 4 of the 5 timeouts a seat also attacked at slice 12 without winning, so attacking early is common to winners and doesn't separate them.",
+    "Terra–Sonnet leg 1 is long (136 slices, numbered 0–135) because Sonnet's lord held out after its army was gone: the army hit 0 at s76. Sonnet submitted orders in 57 of 136 slices, and all 11 of its accepted attacks were on buildings."
+   ],
+   "table_html": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"F1 games\"><table><caption>Accepted attacks are orders the referee accepted at submission; they can still fail later. Evidence E-B4-01, E-B4-02.</caption><thead><tr><th scope=\"col\">Game</th><th scope=\"col\">Winner</th><th scope=\"col\">Lord killed</th><th scope=\"col\">Loser's army reaches 0</th><th scope=\"col\">Accepted attacks, winner / loser</th></tr></thead><tbody>\n<tr><th scope=\"row\"><a href=\"replays/pilot-terra-sonnet-leg1.html#s=12\" target=\"replay-frame\">Terra–Sonnet leg 1</a></th><td>Terra (seat 1)</td><td class=\"n\"><a href=\"replays/pilot-terra-sonnet-leg1.html#s=135\" target=\"replay-frame\">s135</a></td><td class=\"n\"><a href=\"replays/pilot-terra-sonnet-leg1.html#s=76\" target=\"replay-frame\">s76</a></td><td class=\"n\">120 / 11</td></tr>\n<tr><th scope=\"row\"><a href=\"replays/pilot-terra-sonnet-leg2.html#s=12\">Terra–Sonnet leg 2</a></th><td>Terra (seat 2)</td><td class=\"n\"><a href=\"replays/pilot-terra-sonnet-leg2.html#s=43\">s43</a></td><td class=\"n\"><a href=\"replays/pilot-terra-sonnet-leg2.html#s=23\">s23</a></td><td class=\"n\">12 / 1</td></tr>\n<tr><th scope=\"row\"><a href=\"replays/pilot-sonnet-deepseek-leg1.html#s=12\">Sonnet–DeepSeek leg 1</a></th><td>Sonnet (seat 1)</td><td class=\"n\"><a href=\"replays/pilot-sonnet-deepseek-leg1.html#s=44\">s44</a></td><td class=\"n\"><a href=\"replays/pilot-sonnet-deepseek-leg1.html#s=39\">s39</a></td><td class=\"n\">5 / 0</td></tr>\n<tr><th scope=\"row\"><a href=\"replays/pilot-sonnet-deepseek-leg2.html#s=12\">Sonnet–DeepSeek leg 2</a></th><td>Sonnet (seat 2)</td><td class=\"n\"><a href=\"replays/pilot-sonnet-deepseek-leg2.html#s=33\">s33</a></td><td class=\"n\">never (11 left)</td><td class=\"n\">4 / 0</td></tr>\n</tbody></table></div>",
+   "limits_html": "<b>n and cost:</b> 4 rated games, 2 pairs, seed 1, one scenario; both pairs are won-both-legs, so sign-test p = 1. The pairs cost $9.71 (runs 181 + 182) and $3.83 (runs 175 + 176), provider-reported, each summed before rounding. <b>Limits:</b> one seed per pair, so no claim about why the loser lost. Army counts are the seat's non-lord units with HP above 0 in the replay frame; \"lord first damaged\" is the first frame with lord HP below 150,000. Kimi played six pilot games, but its pairs with Sonnet (runs 177–178) and Terra (185–186) each had one finished leg (178, 186) and one timeout (177, 185), and both legs against DeepSeek (179–180) timed out, so none was rated. Run-178 has no recovered replay.",
+   "evidence": [
+    "E-B4-01",
+    "E-B4-02",
+    "E-B3-01",
+    "E-B3-02",
+    "E-B2-01",
+    "E-B1-01"
+   ],
+   "caveat_html": "<b>REPLAY-SAME (unauthenticated original).</b> The replays linked here are fresh replays of the saved inputs that matched the recorded game slice for slice. No signing key was retained for these runs, so the logs' MACs were not checked and the logs are not authenticated. <a href=\"#evidence\">What that means</a>"
+  },
+  {
+   "id": "F2",
+   "title": "After the siege-site fix, Terra sieged and won a frontier game over the Wolf on the lord-health tiebreak",
+   "lead_html": "<p><b>Logs and lab notes only; no replay.</b> The replay of this game diverged on today's engine (it refuses an uncrewed-engine <span class=\"mono\">attack_building</span> the original accepted, E-B3-05), so there is no deep link here.</p>",
+   "bullets_html": [
+    "Before the fix (14 games, 7 models against Saladin and the Wolf, seed 1) every game ended in a lord-health draw, with 0 siege-type <span class=\"mono\">find_sites</span> and 0 <span class=\"mono\">build_siege</span> orders. That zero is partly by construction: the fix added siege types to <span class=\"mono\">find_sites</span>, so before it a model couldn't search for a siege site at all.",
+    "After the fix (4 games, seed 1): Terra beat the Wolf on the lord-health tiebreak, and drew with Saladin; DeepSeek drew both."
+   ],
+   "table_html": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"F2 post-fix games\"><table><thead><tr><th scope=\"col\">Run</th><th scope=\"col\">Model vs lord</th><th scope=\"col\">Result</th><th scope=\"col\">Siege <span class=\"mono\">find_sites</span></th><th scope=\"col\"><span class=\"mono\">build_siege</span> accepted / submitted</th><th scope=\"col\">Alerts on CPU lord</th><th scope=\"col\">Building-destroyed alerts on the CPU</th></tr></thead><tbody>\n<tr><th scope=\"row\" class=\"m\">run-159</th><td>Terra vs Wolf</td><td><b>Win</b>, lord-health tiebreak</td><td class=\"n\">trebuchet 15, catapult 2</td><td class=\"n\">2 / 4</td><td class=\"n\">265</td><td class=\"n\">8</td></tr>\n<tr><th scope=\"row\" class=\"m\">run-158</th><td>Terra vs Saladin</td><td>Draw, lord-health tiebreak</td><td class=\"n\">trebuchet 40, catapult 12</td><td class=\"n\">1 / 6</td><td class=\"n\">74</td><td class=\"n\">3</td></tr>\n<tr><th scope=\"row\" class=\"m\">run-157</th><td>DeepSeek vs Wolf</td><td>Draw, lord-health tiebreak</td><td class=\"n\">0</td><td class=\"n\">0 / 0</td><td class=\"n\">0</td><td class=\"n\">3</td></tr>\n<tr><th scope=\"row\" class=\"m\">run-156</th><td>DeepSeek vs Saladin</td><td>Draw, lord-health tiebreak</td><td class=\"n\">0</td><td class=\"n\">0 / 0</td><td class=\"n\">0</td><td class=\"n\">2</td></tr>\n</tbody></table></div>",
+   "limits_html": "<b>n and cost:</b> 4 post-fix and 14 pre-fix games, one seed each. OpenRouter billed $8.27 for the post-fix cohort (1,175 requests); the $24.34 in its results file is an upper-bound charge. <b>Limits:</b> the two cohorts differ in revision and image as well as the fix, so this is a before/after description, not a controlled test. The lord HPs at the tiebreak aren't in the log; \"alerts\" are a rate-limited proxy for damage, not hit counts.",
+   "evidence": [
+    "E-B4-01",
+    "E-B4-03",
+    "E-B3-05",
+    "E-B1-07"
+   ]
+  },
+  {
+   "id": "F3",
+   "title": "Wall-clock timeouts, not decisive play, limit how many Arena pairs can be rated",
+   "lead_html": null,
+   "bullets_html": [
+    "30 of 59 started Arena games timed out (ladder 23 of 39, pilot 5 of 12, two Elo runs 2 of 6 and 0 of 2). 21 of 30 pairs were not rated: 20 because a leg timed out, 1 because it has no partner leg. In the ladder, all six DeepSeek V4.1 Flash vs GLM 5.3 Flash games timed out.",
+    "Timeouts reached a later median slice than lord kills in both cohorts, with overlapping ranges: ladder timeouts stopped at a median final slice of 41 (range 9–53) and lord kills at a median of 36 (28–57); in the pilot, timeouts at 70 (42–104) and lord kills at 44 (33–135). A timeout is a wall-clock cutoff, so a later final slice does not mean the game was closer to a result.",
+    "<b>The December 13 diagnosis</b> covers ladder groups b01–b03, b06, b07 and b10: 36 game starts, of which 33 recorded a result and 17 of those 33 hit the 1,800 s cutoff. Adding b00's 6 timeouts gives the ladder's 23 of 39. The timing figures use the 35 games with a referee log; the projection uses all 36 usage traces.",
+    "The mean slice took 33.1 s (52,259 s over 1,579 slice intervals), about 1,980 s per 60-slice game at that pace. Slice time tracks the slower seat's thinking: about 6.1, 6.7 and 7.1 s per 1k completion tokens with 1, 2 and 3 games running at once.",
+    "<i>Estimates from slice timing, not per-call measurements</i> (these games recorded no timing spans): slices with one quarry-class <span class=\"mono\">find_sites</span> took a median 56.3 s against 23.0 s with none, about 30 s per search, and those searches are about 10,500 of 52,259 slice-seconds, about 20% of wall time.",
+    "Of the 36 starts, 16 finished and keep their observed times. For the 17 timeouts and the three starts without a result, the observed pace is projected to 60 slices. All 36 values are under 3,600 s; the longest is 3,481 s. This does not show the unfinished games would have finished.",
+    "Campaign has no wall-clock timeouts, but 17 of 50 games ended in errors: 11 API timeouts (all Qwen3.8 27B) and 6 context-length errors."
+   ],
+   "table_html": null,
+   "limits_html": "<b>n and cost:</b> 59 Arena games over 4 cohorts; 50 Campaign games over 7. Pilot timeouts cost $19.02 of its $41.07 and produced no rating. <b>Limits:</b> the 1,800 s cap is the Modal cohorts' cap; the pilot's cap is not recorded in these files. The December 13 figures come from request timestamps joined to the signed inputs, because those games recorded no timing spans, and the 60-slice projection assumes the 20 unfinished or unrecorded games keep their observed pace; the 16 finished games use their actual times.",
+   "evidence": [
+    "E-B4-01",
+    "E-B4-04",
+    "E-B2-01",
+    "E-B1-01"
+   ]
+  },
+  {
+   "id": "F4",
+   "title": "Failure stories: unaffordable orders, an army that never attacked, and long quarry searches",
+   "lead_html": null,
+   "bullets_html": [
+    "<b>Refused orders.</b> Across 109 games seats submitted 22,906 orders; 18,072 were accepted and 4,834 (21%) refused at submission (table below). With digits replaced by N, the most common refusal messages were wood trades short of gold (640), spearman recruits with no spears in stock (348) and spearman recruits short of gold (259).",
+    "\"Cannot afford\" covers every missing resource, not just gold: missing weapons (\"each spearman needs one spears\"), idle peasants (179 recruits) and building materials are in it too. Some \"you have N not yet spent\" gold messages were reclassed from \"refused, other\" to \"cannot afford\" while this was written (1,440 refusals moved: 1,106 trades, 334 recruits).",
+    "<b>An army that never attacked.</b> DeepSeek in pilot runs 175 and 176 was idle in 40 of 45 and 29 of 34 slices with 0 accepted attacks, and lost both games (<a href=\"replays/pilot-sonnet-deepseek-leg1.html#s=39\">leg 1</a>, <a href=\"replays/pilot-sonnet-deepseek-leg2.html#s=26\">leg 2</a>).",
+    "<b>Seats that attacked little and went quiet.</b> DeepSeek in run-179 (vs Kimi) had 2 accepted attacks and recruited 0 units in 43 slices while its own lord raised 1,416 damage alerts; 17 of its 35 orders were accepted and 12 refusals were \"site blocked\". The game timed out with its lord alive, and no replay was recovered. Sonnet in run-181 made 11 accepted attacks, all on buildings, lost 17 units by <a href=\"replays/pilot-terra-sonnet-leg1.html#s=19\" target=\"replay-frame\">slice 19</a> and submitted no orders in 79 of 136 slices.",
+    "<b>Quarry stalls.</b> Arena seats made a median of 4 quarry-class searches per game, up to 18 (118 seats). On the December 13 Modal games each search cost an <i>estimated</i> 30 s of wall time, about 20% in all (from slice timing; see F3). Measured elsewhere: in the live quarry repeat (the two pvp-elo-1212222056 LLM games), five quarry calls spent 168.107 s validating 77,034 locations, about 2.18 ms per check.",
+    "Why a check is slow comes from a separate <b>scripted</b> diagnostic (scripted bots only, $0): about 91% of a high-refusal search is the game's acknowledgement wait, around one 2 ms poll per probe. The December 13 games had no per-call spans, so this split was not measured on them."
+   ],
+   "table_html": "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"F4 refusal categories\"><table><caption>Refusals at submission, all 109 games. Evidence E-B4-01.</caption><thead><tr><th scope=\"col\">Category</th><th scope=\"col\">Refused orders</th></tr></thead><tbody><tr><th scope=\"row\">cannot afford</th><td class=\"n\">2,717 (56% of refusals)</td></tr><tr><th scope=\"row\">refused, other</th><td class=\"n\">970</td></tr><tr><th scope=\"row\">site blocked</th><td class=\"n\">828</td></tr><tr><th scope=\"row\">needs a market</th><td class=\"n\">241</td></tr><tr><th scope=\"row\">no crew or ammunition</th><td class=\"n\">38</td></tr><tr><th scope=\"row\">invalid arguments</th><td class=\"n\">23</td></tr><tr><th scope=\"row\">invalid order</th><td class=\"n\">17</td></tr></tbody></table></div>",
+   "limits_html": "<b>n and cost:</b> 109 games, all cohorts; $0 to compute (logs only). <b>Limits:</b> submissions, refusals and execution are separate counts, and this finding counts refusals at submission only. Accepted means accepted at submission. Some logs link later execution results (14,196 executed, 114 failed and 3,762 unlinked across the 109 games). The pilot logs do not. \"Idle\" means no order was submitted, not that the units stood still. The only scripted input is the acknowledgement-wait diagnostic above; no finding counts a scripted game as a result.",
+   "evidence": [
+    "E-B4-01",
+    "E-B4-04",
+    "E-B4-05 (scripted diagnostic)",
+    "E-B3-02"
+   ],
+   "caveat_html": "<b>REPLAY-SAME (unauthenticated original).</b> The replays linked here are fresh replays of the saved inputs that matched the recorded game slice for slice. No signing key was retained for these runs, so the logs' MACs were not checked and the logs are not authenticated. <a href=\"#evidence\">What that means</a>"
+  },
+  {
+   "id": "F5",
+   "title": "Cost and efficiency: 46% of the pilot's spend bought no result, and the costs are on different bases",
+   "lead_html": null,
+   "bullets_html": [
+    "<b>Pilot (provider-reported):</b> $41.07 for 12 games, $5.87 per finished game and $20.53 per rated pair. The 5 timeouts cost $19.02 (46%) and rated nothing. The longest game, the hero match leg 1 (136 slices), cost $7.62; the cheapest finished game, Terra vs DeepSeek leg 1, cost $1.13.",
+    "<b>Ladder (token estimate):</b> $35.71 for 39 games, $2.23 per finished game and $7.14 per rated pair. The real cost of the Modal cohorts is GPU time billed per app, not per match; December billed $119.96.",
+    "<b>post-pr10-siege-check:</b> $8.27 billed against a $24.34 upper-bound charge."
+   ],
+   "table_html": null,
+   "limits_html": "<b>Don't add these up.</b> The bases differ, and each cohort row in the results tabs names its own. Never compare a Modal per-match number with a pilot one. Per-match Modal figures are estimates.",
+   "evidence": [
+    "E-B2-01",
+    "E-B1-07",
+    "E-B4-04",
+    "E-B5-01"
+   ]
+  }
+ ],
+ "replay_caveat_html": "<b>REPLAY-SAME (unauthenticated original).</b> The replays linked here are fresh replays of the saved inputs that matched the recorded game slice for slice. No signing key was retained for these runs, so the logs' MACs were not checked and the logs are not authenticated. <a href=\"#evidence\">What that means</a>"
+}

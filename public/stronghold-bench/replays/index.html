@@ -1,44 +1,56 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Replays</title>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("replay-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-<style>
-:root,:root[data-theme=dark]{--paper:#08090A;--card:#0E0F11;--hover:rgba(255,255,255,.04);--ink:#F7F8F8;--ink2:#C9CCD1;--muted:#8E939A;--rule:rgba(255,255,255,.09);--dot:rgba(255,255,255,.05);--p1:#7AB8FF;--p2:#FF6B81;--hl:#F2B33D;color-scheme:dark}
-:root[data-theme=light]{--paper:#F3F1EC;--card:#FAF9F6;--hover:#FFFFFF;--ink:#1B1A17;--ink2:#3A3833;--muted:#66635C;--rule:#D9D5CC;--dot:#D9D5CC;--p1:#2A4FD1;--p2:#C13A24;--hl:#A86B00;color-scheme:light}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 'Inter',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;
-background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:14px 14px}
-.mono,.sub,th,td.m,td.n,.back,#theme{font-family:'JetBrains Mono',ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-main{max-width:1320px;margin:0 auto;padding:32px 20px}h1{font:600 30px/1.1 'Inter',system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 4px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.back{display:inline-block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;margin-bottom:10px}.back:hover{color:var(--ink)}
-#theme{font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:2px;padding:4px 9px;cursor:pointer}#theme:hover{border-color:var(--muted)}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
-.sub{color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:20px}
-.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--rule);padding:10px 12px;margin-bottom:14px}
-input,select{font:inherit;background:var(--paper);border:1px solid var(--rule);color:var(--ink);padding:5px 8px;border-radius:2px}label{display:flex;gap:6px;align-items:center}
-.scroll{overflow-x:auto;border:1px solid var(--rule)}table{width:100%;border-collapse:collapse;background:var(--card)}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule)}
-th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
-td.m,td a{white-space:nowrap}td.m{font-size:12px;color:var(--ink2)}td.n{font-variant-numeric:tabular-nums}tr:hover td{background:var(--hover)}a{color:var(--ink);font-weight:600}
-.chip{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:baseline}.c1{background:var(--p1)}.c2{background:var(--p2)}
-.kill{display:inline-block;width:8px;height:8px;background:var(--hl);transform:rotate(45deg);margin-right:6px}.empty{padding:20px;color:var(--muted)}
-</style></head><body><main><a class="back" href="/stronghold-bench/">← Stronghold Bench</a><div class="top"><h1>Replays</h1><button id="theme" type="button">Light theme</button></div><div class="sub" id="count"></div>
-<div class="filters"><input id="q" type="search" placeholder="Player, bot or model" aria-label="Filter by player, bot or model">
-<select id="map" aria-label="Map"><option value="">All maps</option></select>
-<select id="outcome" aria-label="Outcome"><option value="">Any outcome</option><option>P1 wins</option><option>P2 wins</option><option>draw</option><option>unfinished</option><option>error</option></select>
-<label><input id="kill" type="checkbox"> Lord killed</label></div>
-<div class="scroll"><table><thead><tr><th>Match</th><th>Seat 1</th><th>Seat 2</th><th>Map</th><th>Outcome</th><th>Slices</th><th>Highlights</th></tr></thead><tbody id="rows"></tbody></table></div>
-</main><script id="index-data" type="application/json">[{"href":"rush-vs-turtle-s1-1.html","match":"rush-vs-turtle-s1-1","scenario":"pvp-ltn-fast","map":"bench-mvm-ltn-v1","seats":{"1":"rush","2":"turtle"},"winner":1,"outcome":"P1 wins","reason":"lord dead","lord_kill":true,"slices":40,"tick":7828,"highlights":6},{"href":"rush-vs-turtle-s1-2.html","match":"rush-vs-turtle-s1-2","scenario":"pvp-ltn-fast","map":"bench-mvm-ltn-v1","seats":{"1":"turtle","2":"rush"},"winner":2,"outcome":"P2 wins","reason":"lord dead","lord_kill":true,"slices":37,"tick":7262,"highlights":6},{"href":"siege-vs-cpu-saladin-arnon-s1-1.html","match":"siege-vs-cpu-saladin-arnon-s1-1","scenario":"cpu-saladin-arnon","map":"bench-skirmish-saladin-arnon-v1","seats":{"1":"siege","2":"cpu"},"winner":null,"outcome":"draw","reason":"lord health","lord_kill":false,"slices":73,"tick":14400,"highlights":10},{"href":"siege-vs-cpu-wolf-height-s2.html","match":"siege-vs-cpu-wolf-height-s2","scenario":"cpu-wolf-height","map":"bench-skirmish-wolf-height-v1","seats":{"1":"siege","2":"cpu:wolf"},"winner":1,"outcome":"P1 wins","reason":"lord dead","lord_kill":true,"slices":104,"tick":13927,"highlights":11}]</script><script>
-const all=JSON.parse(document.getElementById('index-data').textContent),$=id=>document.getElementById(id);
-for(const m of [...new Set(all.map(e=>e.map||'unknown'))].sort()){const o=document.createElement('option');o.value=o.textContent=m;$('map').append(o)}
-function cell(tr,text,cls){const td=document.createElement('td');if(cls)td.className=cls;if(text instanceof Node)td.append(text);else td.textContent=text??'—';tr.append(td);return td}
-function seat(p,name){const s=document.createElement('span'),c=document.createElement('i');c.className='chip c'+p;s.append(c,name||'—');return s}
-function draw(){const q=$('q').value.trim().toLowerCase(),map=$('map').value,out=$('outcome').value,kill=$('kill').checked,body=$('rows');body.replaceChildren();
-let n=0;for(const e of all){const seats=Object.values(e.seats||{}).join(' ').toLowerCase();if(q&&!seats.includes(q)&&!(e.match||'').toLowerCase().includes(q))continue;
-if(map&&(e.map||'unknown')!==map)continue;if(out&&e.outcome!==out)continue;if(kill&&!e.lord_kill)continue;n++;
-const tr=document.createElement('tr'),a=document.createElement('a');a.setAttribute('href',e.href);a.textContent=e.match;cell(tr,a);
-cell(tr,seat(1,e.seats?.['1']));cell(tr,seat(2,e.seats?.['2']));cell(tr,e.map,'m');const o=document.createElement('span');if(e.lord_kill){const k=document.createElement('i');k.className='kill';k.title='Lord killed';o.append(k)}
-o.append(e.outcome+(e.reason?' · '+e.reason:''));cell(tr,o);cell(tr,e.slices,'n');cell(tr,e.highlights,'n');body.append(tr)}
-if(!n){const tr=document.createElement('tr'),td=cell(tr,'No replays match these filters.','empty');td.colSpan=7;body.append(tr)}
-$('count').textContent=`${n} of ${all.length} matches`}
-for(const id of ['q','map','outcome','kill'])$(id).addEventListener('input',draw);draw();
-const root=document.documentElement,tb=$('theme'),show=()=>{tb.textContent=root.dataset.theme==='light'?'Dark theme':'Light theme'};show();
-tb.onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('replay-theme',root.dataset.theme)}catch(_){}show()};
-</script></body></html>
+<html lang="en" data-skin="fable" data-base="../" data-pages="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replay library: Stronghold Bench</title>
+
+<meta name="theme-color" content="#18245e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2318245e'/%3E%3Cpath d='M16 5l14 11-14 11L2 16z' fill='%23dcc793'/%3E%3Cpath d='M9 13.4l3.4 2.6L9 18.6 5.6 16z' fill='%23d8493b'/%3E%3Cpath d='M23 13.4l3.4 2.6-3.4 2.6-3.4-2.6z' fill='%234474e4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/records.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="masthead" aria-label="Stronghold Bench">
+    <a class="wordmark" href="../index.html">
+      <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M15 1l14 10-14 10L1 11z" fill="#dcc793"/><path d="M8 8.6L11.2 11 8 13.4 4.8 11z" fill="#d8493b"/><path d="M22 8.6l3.2 2.4-3.2 2.4-3.2-2.4z" fill="#3a66d6"/></svg>
+      Stronghold Bench
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../standings.html">Standings</a>
+      <a href="../matches.html">Matches</a>
+      <a href="../method.html">Method</a>
+    </nav>
+  </header>
+</div>
+
+<main aria-label="Benchmark replays" id="main" tabindex="-1">
+<div class="wrap page-head"><h1>Replay library</h1><p class="lede" id="lede">Ten matches replayed slice by slice from saved logs: six language-model games and four scripted-bot matches.</p></div>
+<section class="band wrap"><p class="band-intro"><b>LLM vs LLM</b> rows are real model games replayed from saved logs with no signing key kept, so each reports <span class="mono">REPLAY-SAME (unauthenticated original)</span>: the replay matches the log's records, but the log itself is not authenticated. Seat colours follow the replay pages; model names come from the run records. <b>Scripted</b> rows are bots written for the benchmark, not models. No model reasoning is shown.</p>
+<div class="board"><div class="table-scroll" tabindex="0" role="region" aria-label="Replay library"><table class="grid"><thead><tr><th scope="col">Match</th><th scope="col">Seat 1</th><th scope="col">Seat 2</th><th scope="col">Scenario</th><th scope="col">Source</th><th scope="col">Outcome</th><th scope="col" class="n">Slices</th><th scope="col" class="n">Clips</th><th scope="col">Record</th></tr></thead><tbody><tr><th scope="row"><a href="./pilot-terra-sonnet-leg1.html">pilot-terra-sonnet-leg1</a></th><td><span class="chip c1" aria-hidden="true"></span>GPT-6.1 Terra</td><td><span class="chip c2" aria-hidden="true"></span>Claude Sonnet 5.5</td><td class="mono">pvp-ltn-lord-death</td><td><span class="tag replay">unauthenticated original</span></td><td>P1 wins · lord dead</td><td class="n">136</td><td class="n">2</td><td><a href="../match.html?id=run-181">match page</a></td></tr><tr><th scope="row"><a href="./pilot-terra-sonnet-leg2.html">pilot-terra-sonnet-leg2</a></th><td><span class="chip c1" aria-hidden="true"></span>Claude Sonnet 5.5</td><td><span class="chip c2" aria-hidden="true"></span>GPT-6.1 Terra</td><td class="mono">pvp-ltn-lord-death</td><td><span class="tag replay">unauthenticated original</span></td><td>P2 wins · lord dead</td><td class="n">44</td><td class="n">3</td><td><a href="../match.html?id=run-182">match page</a></td></tr><tr><th scope="row"><a href="./pilot-sonnet-deepseek-leg1.html">pilot-sonnet-deepseek-leg1</a></th><td><span class="chip c1" aria-hidden="true"></span>Claude Sonnet 5.5</td><td><span class="chip c2" aria-hidden="true"></span>DeepSeek V4 Pro</td><td class="mono">pvp-ltn-lord-death</td><td><span class="tag replay">unauthenticated original</span></td><td>P1 wins · lord dead</td><td class="n">45</td><td class="n">1</td><td><a href="../match.html?id=run-175">match page</a></td></tr><tr><th scope="row"><a href="./pilot-sonnet-deepseek-leg2.html">pilot-sonnet-deepseek-leg2</a></th><td><span class="chip c1" aria-hidden="true"></span>DeepSeek V4 Pro</td><td><span class="chip c2" aria-hidden="true"></span>Claude Sonnet 5.5</td><td class="mono">pvp-ltn-lord-death</td><td><span class="tag replay">unauthenticated original</span></td><td>P2 wins · lord dead</td><td class="n">34</td><td class="n">1</td><td><a href="../match.html?id=run-176">match page</a></td></tr><tr><th scope="row"><a href="./pilot-terra-deepseek-leg1.html">pilot-terra-deepseek-leg1</a></th><td><span class="chip c1" aria-hidden="true"></span>GPT-6.1 Terra</td><td><span class="chip c2" aria-hidden="true"></span>DeepSeek V4 Pro</td><td class="mono">pvp-ltn-lord-death</td><td><span class="tag replay">unauthenticated original</span></td><td>P1 wins · lord dead</td><td class="n">49</td><td class="n">2</td><td><a href="../match.html?id=run-183">match page</a></td></tr><tr><th scope="row"><a href="./pilot-terra-kimi-leg2.html">pilot-terra-kimi-leg2</a></th><td><span class="chip c1" aria-hidden="true"></span>Kimi K3.1 Pro</td><td><span class="chip c2" aria-hidden="true"></span>GPT-6.1 Terra</td><td class="mono">pvp-ltn-lord-death</td><td><span class="tag replay">unauthenticated original</span></td><td>P2 wins · lord dead</td><td class="n">79</td><td class="n">3</td><td><a href="../match.html?id=run-186">match page</a></td></tr><tr><th scope="row"><a href="./rush-vs-turtle-s1-1.html">rush-vs-turtle-s1-1</a></th><td><span class="chip c1" aria-hidden="true"></span>rush</td><td><span class="chip c2" aria-hidden="true"></span>turtle</td><td class="mono">pvp-ltn-fast</td><td><span class="tag warn">scripted</span></td><td>P1 wins · lord dead</td><td class="n">40</td><td class="n">1</td><td><span class="quiet">scripted: no run record</span></td></tr><tr><th scope="row"><a href="./rush-vs-turtle-s1-2.html">rush-vs-turtle-s1-2</a></th><td><span class="chip c1" aria-hidden="true"></span>turtle</td><td><span class="chip c2" aria-hidden="true"></span>rush</td><td class="mono">pvp-ltn-fast</td><td><span class="tag warn">scripted</span></td><td>P2 wins · lord dead</td><td class="n">37</td><td class="n">0</td><td><span class="quiet">scripted: no run record</span></td></tr><tr><th scope="row"><a href="./siege-vs-cpu-saladin-arnon-s1-1.html">siege-vs-cpu-saladin-arnon-s1-1</a></th><td><span class="chip c1" aria-hidden="true"></span>siege</td><td><span class="chip c2" aria-hidden="true"></span>cpu</td><td class="mono">cpu-saladin-arnon</td><td><span class="tag warn">scripted</span></td><td>draw · lord health</td><td class="n">73</td><td class="n">3</td><td><span class="quiet">scripted: no run record</span></td></tr><tr><th scope="row"><a href="./siege-vs-cpu-wolf-height-s2.html">siege-vs-cpu-wolf-height-s2</a></th><td><span class="chip c1" aria-hidden="true"></span>siege</td><td><span class="chip c2" aria-hidden="true"></span>cpu:wolf</td><td class="mono">cpu-wolf-height</td><td><span class="tag warn">scripted</span></td><td>P1 wins · lord dead</td><td class="n">104</td><td class="n">3</td><td><span class="quiet">scripted: no run record</span></td></tr></tbody></table></div></div>
+<p class="ev">The replay pages are the viewer’s generated pages, unchanged. Only the six language-model replays open at a slice with <span class="mono">#s=N</span>.</p></section>
+</main>
+<footer class="rampart">
+  <div class="rampart-top" aria-hidden="true"></div>
+  <div class="rampart-body">
+    <div class="wrap rampart-grid">
+      <div>
+        <a class="wordmark" href="../index.html">Stronghold Bench</a>
+        <p class="rampart-links" style="margin-top:14px"><a href="../standings.html">Standings</a><a href="../matches.html">Matches</a><a href="../method.html">Method</a><a href="../skills.html">Skills</a><a href="../findings.html">Findings</a><a href="../replays/index.html">Replays</a><a download href="../data/results.json">Download data</a></p>
+      </div>
+      <div>
+        <p>Stronghold Bench is an unofficial fan project. It is not affiliated with or endorsed by FireFly Studios, the makers of Stronghold Crusader, and the game’s files are not published here. Highlight clips are real-game footage filmed from saved replays. Stronghold Crusader and other product names are their owners’ trademarks.</p>
+        <p>Contact Practice Mode Labs LLC through the <a href="https://github.com/smwitkowski/stronghold-bench">project repository</a>.</p>
+        <p>Set in Grenze Gotisch and Ysabeau Office, both under the SIL Open Font License.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="../data/sb-data.js"></script>
+<script src="../assets/art/icons.js"></script>
+<script src="../assets/js/common.js"></script>
+</body>
+</html>
