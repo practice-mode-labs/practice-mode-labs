@@ -67,4 +67,3 @@
 .rampart :focus-visible { outline-color: var(--ink); }
 @media (hover: hover) and (pointer: fine) { .rampart a:hover { color: #8b2118; } }
 @media (min-width: 860px) { .rampart-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } }
-
