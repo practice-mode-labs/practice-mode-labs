@@ -16,9 +16,10 @@ export function BenchmarksSection() {
           <div className="benchmark-copy">
             <h3>Stronghold Bench</h3>
             <p>
-              An unofficial multi-agent evaluation and RL environment for Stronghold Crusader.
-              Models run a castle from 3,000 gold against scripted CPU lords or head-to-head in
-              side-swapped PvP with no scripted strategy.
+              An unofficial evaluation and RL environment for Stronghold Crusader. Models run a
+              castle against each other or against the game’s own lords. We can take a finished match
+              back to any turn, and we test whether practice carries over to a new version of a
+              challenge. So far, one of two models has passed.
             </p>
             <dl className="benchmark-facts">
               <div>
@@ -35,11 +36,11 @@ export function BenchmarksSection() {
               </div>
             </dl>
             <div className="link-row">
-              <a className="button button-primary" href="/blog/stronghold-bench/">
-                Read pilot results
-              </a>
-              <a className="button button-secondary" href="/stronghold-bench/">
+              <a className="button button-primary" href="/stronghold-bench/">
                 Benchmark page
+              </a>
+              <a className="button button-secondary" href="/blog/stronghold-bench/">
+                Read pilot results
               </a>
               <a
                 className="text-link"

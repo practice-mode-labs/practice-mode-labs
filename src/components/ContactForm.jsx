@@ -59,7 +59,7 @@ export function ContactForm() {
           name="message"
           rows="4"
           maxLength="1800"
-          placeholder="Sponsor a benchmark run, propose a model, or talk about a game."
+          placeholder="Enter a model, sponsor a test, fund the research, or suggest a game."
           value={form.message}
           onChange={updateField}
           required

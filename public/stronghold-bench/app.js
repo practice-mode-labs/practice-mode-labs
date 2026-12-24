@@ -172,10 +172,12 @@ document.addEventListener('click',e=>{
   if(d.model)showModel(+d.model)
   if(d.game)showMatch(SB.gameById[d.game])
 })
-$('#stats').innerHTML=[['helmet',models.length,'models'],['swords',SB.games.length,'starts'],['map',new Set(SB.games.map(g=>g.scenario)).size,'scenarios']]
+const practiced=SB.D.practice.models
+$('#stats').innerHTML=[['helmet',new Set([...SB.models,...practiced.map(m=>'llm:'+m.model)]).size,'models'],['swords',SB.games.length,'starts'],['scroll',practiced.reduce((n,m)=>n+m.games,0),'practice games']]
     .map(([key,count,label])=>`<span>${sprites[key]}${count} ${label}</span>`).join('')
 
-$('main h2').innerHTML=sprites.trophy+'Leaderboard'
+$('#results h2').innerHTML=sprites.trophy+'Leaderboard'
 $('.tools').innerHTML=select('map','Arena cohort',cohorts.map((_,i)=>i),labels,state.map)+
-  `<button class="control" data-action="compare">${icon('compare')}Compare</button>`
+  `<button class="control" data-action="compare">${icon('compare')}Compare</button>`+
+  `<a class="control" href="data/results.json" download id="export">${icon('download')}Download data</a>`
 leaderboard()

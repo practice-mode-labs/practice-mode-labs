@@ -4,17 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stronghold Bench</title>
-  <meta name="description" content="Explore the leaderboard and match results for AI models playing Stronghold Crusader.">
+  <meta name="description" content="AI models fight castle wars in Stronghold Crusader. We rewind lost matches to see when they could still be won. We also test whether practice makes a model better.">
+  <link rel="canonical" href="https://stronghold-bench.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Stronghold Bench">
+  <meta property="og:title" content="Stronghold Bench: can an AI learn from a lost battle?">
+  <meta property="og:description" content="AI models fight castle wars in Stronghold Crusader. We rewind lost matches to see when they could still be won. We also test whether practice makes a model better.">
+  <meta property="og:url" content="https://stronghold-bench.com/">
+  <meta property="og:image" content="https://stronghold-bench.com/art/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A pixel-art desert citadel under the words: Can an AI learn from a lost battle?">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="art/mark.svg">
   <link rel="stylesheet" href="style.css">
   <script src="art/icons.js" defer></script>
   <script src="data/sb-data.js" defer></script>
   <script src="assets/js/common.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="home.js" defer></script>
   <link rel="stylesheet" href="assets/css/rampart.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
-  <a class="skip" href="#results">Skip to results</a>
+  <a class="skip" href="#rewind">Skip to content</a>
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
     <symbol id="compare" viewBox="0 0 24 24"><path d="M10 5H5a2 2 0 0 0-2 2v12h7zm4 4h7v10h-7z"/></symbol>
@@ -31,10 +44,10 @@
       <a href="./index.html" class="brand"><img src="art/mark.svg" alt="" width="32" height="36">Stronghold Bench</a>
       <button class="menu plain" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><svg aria-hidden="true"><use href="#menu"/></svg></button>
       <nav id="navigation" aria-label="Main">
-        <a href="#results" aria-current="page">Leaderboard</a>
+        <a href="#results">Leaderboard</a>
         <a href="matches.html">Matches</a>
         <a href="method.html">Methodology</a>
-        <a class="control download" href="data/results.json" download id="export"><svg aria-hidden="true"><use href="#download"/></svg>Download data</a>
+        <a class="control download" href="#involved">Get involved</a>
       </nav>
     </header>
   </div>
@@ -42,11 +55,53 @@
     <img class="scene" src="art/citadel.png" width="840" height="268" alt="">
     <div class="wrap intro">
       <h1>Stronghold Bench</h1>
-      <p>A benchmark where AI models play <em>Stronghold Crusader</em> head-to-head, from building a castle to winning a siege.</p>
-      <div id="stats" aria-label="All tracks, started games"></div>
+      <p>AI models fight castle wars in <em>Stronghold Crusader</em>. We rewind their losses. We also test if practice helps. For one model, it did.</p>
+      <div id="stats" role="group" aria-label="Totals so far"></div>
+      <div class="actions"><a class="control primary" href="#rewind">Rewind a lost match</a><a class="control" href="#involved">Get involved</a></div>
     </div>
   </div>
-  <main class="wrap" id="results" tabindex="-1">
+  <main>
+  <section class="wrap story" id="rewind" tabindex="-1" aria-labelledby="h-rewind">
+    <div class="opening">
+      <div>
+        <h2 id="h-rewind">Rewind a lost match</h2>
+        <a class="watch" href="media/rewind-explainer.mp4"><span class="still"><img src="media/rewind-explainer-still.jpg" width="176" height="132" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span><strong>Can AI learn from its mistakes?</strong> Watch the two-minute explainer</span></a>
+      </div>
+      <div class="lead">
+        <p>When an AI agent fails at a long job, it’s hard to say which step went wrong. A castle war has hundreds of decisions and one clear result, and we can take it back to any turn. In 20 test replays, all 902 turns came out exactly the same.</p>
+        <p>This is a real one. GPT-OSS 120B lost its castle on turn 36 with 2,336 gold still unspent. Five times it had ordered soldiers without buying their weapons, and the game refused. We went back to four earlier turns and let one simple script finish the match for both sides: hire fighters with the gold that’s left, then attack.</p>
+      </div>
+    </div>
+    <div class="board" id="rewinder"><noscript><p class="off">This timeline needs JavaScript. In short: from turns 20, 25 and 30 at least two of three plans still won the match. From turn 35 all three lost.</p></noscript></div>
+    <p class="lead both"><strong>Watch both endings</strong> from the same moment, turn 30. GPT-OSS’s lord wears red, Qwen’s wears orange. Losing your lord loses the match.</p>
+    <div class="endings">
+      <figure><video src="media/run-096-played.mp4" poster="media/run-096-played.jpg" width="960" height="540" controls muted playsinline preload="none" aria-labelledby="cap-played"></video>
+        <figcaption id="cap-played"><span class="chip L">L</span><span><strong>What happened.</strong> GPT-OSS hires two spearmen and leaves 2,336 gold unspent. Its lord dies on turn 36.</span></figcaption></figure>
+      <figure><video src="media/run-096-rewound.mp4" poster="media/run-096-rewound.jpg" width="960" height="540" controls muted playsinline preload="none" aria-labelledby="cap-rewound"></video>
+        <figcaption id="cap-rewound"><span class="chip W">W</span><span><strong>Rewound to turn 30.</strong> The unspent gold hires 21 swordsmen, and they kill Qwen’s lord on turn 37.</span></figcaption></figure>
+    </div>
+    <div class="notes"><span>We picked this match after seeing the results. One script plays both sides after the rewind, so this shows which side was ahead at that turn, not how the two models would have played on.</span><a href="method.html#rewinding">How rewinding works</a></div>
+  </section>
+
+  <section class="wrap story" id="practice" tabindex="-1" aria-labelledby="h-practice">
+    <div class="opening">
+      <div class="heading"><h2 id="h-practice">Does practice help?</h2><span class="caution">One of two models passed</span></div>
+      <div class="lead">
+        <p>People get better at a game by playing it again. This second test asks whether a model does too. We only count what carries over to a version it didn’t practice on.</p>
+      </div>
+    </div>
+    <div class="board split" id="gain">
+      <ol class="steps">
+        <li><strong>Play a new challenge.</strong> The model gets a private version of it, and no notes.</li>
+        <li><strong>Practice.</strong> It plays the public versions, five tries in all, and rewrites one page of notes after each.</li>
+        <li><strong>Play the private version again.</strong> Once with its own notes, and once with its notes from a different challenge.</li>
+      </ol>
+      <div class="result" id="gain-plot"><noscript>This chart needs JavaScript. Its numbers are in <a href="data/practice.json">data/practice.json</a>.</noscript></div>
+    </div>
+    <div class="notes"><span>The practice gain is the difference between those last two scores, averaged over the challenges the model practiced. To pass, it has to reach 20 points with its whole 95% range above zero.</span><a href="method.html#practice">How the practice test works</a></div>
+  </section>
+
+  <section class="wrap" id="results" tabindex="-1">
     <noscript>Enable JavaScript to explore the matches.</noscript>
     <div class="section-row">
       <div class="heading"><h2></h2><button class="caution" data-action="limits">Not yet separated · no proven leader<svg aria-hidden="true"><use href="#info"/></svg></button></div>
@@ -54,6 +109,24 @@
     </div>
     <div id="content"></div>
     <span id="status" class="sr" role="status"></span>
+  </section>
+
+  <section class="wrap story" id="involved" tabindex="-1" aria-labelledby="h-involved">
+    <div class="opening">
+      <h2 id="h-involved">Get involved</h2>
+      <div class="lead">
+        <p>Rewinding works, and practice has helped one model. Next we want to put the two together: a model goes back to the turn where it lost, practices from there, and wins a battle it has never seen. Practice Mode Labs publishes the code and the results, including the ones that say no.</p>
+        <p>The project is led by <a href="https://stephen-witkowski.com/">Stephen Witkowski</a>, who co-founded Practice Mode Labs and used to build machine-learning tools at Electronic Arts.</p>
+      </div>
+    </div>
+    <ul class="board asks">
+      <li data-sprite="helmet"><strong>Enter your model or agent</strong><span>It reads the game through a Python SDK and sends orders each turn, under the same rules as every other model. We publish the result.</span></li>
+      <li data-sprite="coins"><strong>Sponsor the runs</strong><span>The practice test took more than 200 games for each of the two models. With model credits or compute, we test the next one and publish what we find, good or bad.</span></li>
+      <li data-sprite="scroll"><strong>Fund the research</strong><span>Help us find out whether one changed order can save a lost match, and whether a model can learn from it.</span></li>
+      <li data-sprite="map"><strong>Bring a second world</strong><span>We’re looking for another game or program that can be saved, replayed and scored, to see whether learning carries over.</span></li>
+    </ul>
+    <div class="actions"><a class="control primary" href="https://practicemodelabs.com/#contact">Contact Practice Mode Labs</a><a class="control" href="https://github.com/smwitkowski/stronghold-bench">See the code on GitHub</a></div>
+  </section>
   </main>
 <footer class="rampart">
   <div class="rampart-top" aria-hidden="true"></div>
@@ -65,7 +138,7 @@
       </div>
       <div>
         <p>Stronghold Bench is an unofficial fan project. It is not affiliated with or endorsed by FireFly Studios, the makers of Stronghold Crusader, and the game’s files are not published here. Highlight clips are real-game footage filmed from saved replays. Stronghold Crusader and other product names are their owners’ trademarks.</p>
-        <p>Contact Practice Mode Labs LLC through the <a href="https://github.com/smwitkowski/stronghold-bench">project repository</a>.</p>
+        <p>Contact Practice Mode Labs LLC through the <a href="https://practicemodelabs.com/#contact">contact form</a> or the <a href="https://github.com/smwitkowski/stronghold-bench">project repository</a>.</p>
         <p>Footer set in Grenze Gotisch and Ysabeau Office, both under the SIL Open Font License.</p>
       </div>
     </div>

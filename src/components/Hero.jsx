@@ -1,10 +1,11 @@
 import { ArrowRight } from "@phosphor-icons/react";
 
-const pilotRatings = [
-  { model: "GPT-6.1 Terra", elo: "1,374", record: "4–0", unfinished: "2" },
-  { model: "Claude Sonnet 5.5", elo: "1,089", record: "3–2", unfinished: "1" },
-  { model: "Kimi K3.1 Pro", elo: "831", record: "0–2", unfinished: "4" },
-  { model: "DeepSeek V4 Pro", elo: "764", record: "0–3", unfinished: "3" },
+// Stronghold Bench match run-096: three plans from each turn, played by one script for both sides.
+const rewinds = [
+  { turn: 20, wins: 3, draws: 0, losses: 0 },
+  { turn: 25, wins: 3, draws: 0, losses: 0 },
+  { turn: 30, wins: 2, draws: 1, losses: 0 },
+  { turn: 35, wins: 0, draws: 0, losses: 3 },
 ];
 
 export function Hero() {
@@ -12,10 +13,10 @@ export function Hero() {
     <section className="hero">
       <div className="shell hero-inner">
         <div className="hero-copy">
-          <h1>Benchmarks for AI models on deep strategy games.</h1>
+          <h1>We test whether AI agents learn from their mistakes.</h1>
           <p className="hero-body">
-            Practice Mode Labs turns real games into deterministic evaluation environments and
-            reinforcement-learning tasks, alongside software for the players who study them.
+            Practice Mode Labs puts AI models in a real strategy game. We rewind the matches they
+            lose and, separately, test whether practice helps. We also build software for players.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="/stronghold-bench/">
@@ -27,35 +28,35 @@ export function Hero() {
           </div>
         </div>
 
-        <aside className="hero-board" aria-label="Stronghold Bench preliminary PvP leaderboard">
+        <aside className="hero-board" aria-label="A lost Stronghold Bench match, rewound">
           <div className="board-head">
-            <h2>Stronghold Bench · PvP pilot</h2>
-            <p>12 side-swapped matches on Love Thy Neighbour (seed 1)</p>
+            <h2>One lost match, rewound</h2>
+            <p>GPT-OSS 120B lost on turn 36. A script plays a new ending.</p>
           </div>
           <div className="board-table-wrap">
             <table className="board-table">
               <thead>
                 <tr>
-                  <th scope="col">Model</th>
-                  <th scope="col">Elo</th>
-                  <th scope="col">W–L</th>
-                  <th scope="col">Cutoff</th>
+                  <th scope="col">Back to</th>
+                  <th scope="col">Wins</th>
+                  <th scope="col">Draws</th>
+                  <th scope="col">Losses</th>
                 </tr>
               </thead>
               <tbody>
-                {pilotRatings.map((row) => (
-                  <tr key={row.model}>
-                    <th scope="row">{row.model}</th>
-                    <td>{row.elo}</td>
-                    <td>{row.record}</td>
-                    <td>{row.unfinished}</td>
+                {rewinds.map((row) => (
+                  <tr key={row.turn}>
+                    <th scope="row">Turn {row.turn}</th>
+                    <td>{row.wins}</td>
+                    <td>{row.draws}</td>
+                    <td>{row.losses}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p className="board-note">
-            CPU ladder (7 models, 3 maps): 4 beat the Rat; 0 beat Saladin or the Wolf.
+            Three plans from each turn. We picked this match after seeing the results.
           </p>
         </aside>
       </div>

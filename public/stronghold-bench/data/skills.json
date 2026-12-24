@@ -4,7 +4,7 @@
  "state": "validated",
  "updated": "2026-12-16",
  "source": "Evidence E-A4-01.",
- "note": "Scripted-policy validations of the Skills challenges, not model scores. For each challenge a scripted positive policy (meant to pass) and a scripted negative policy (meant to fail) were played on the real game engine. No model has been run on Skills.",
+ "note": "Scripted-policy validations of the Skills challenges, not model scores. For each challenge a scripted positive policy (meant to pass) and a scripted negative policy (meant to fail) were played on the real game engine.",
  "counts": {
   "planned": 24,
   "defined": 24,
@@ -12,7 +12,8 @@
   "draft": 0,
   "heldout_spot_checked": 10
  },
- "heldout_commitment": "67e1be9e917af917491b31f7610c3a5f5630d30c470d47d7fd26d2d2fd4a7930",
+ "heldout_commitment": "9f26b5167f2a10a0796d7138fd4052aaf2caa88d08d05d847cf90f00b454c597",
+ "previous_commitments": ["67e1be9e917af917491b31f7610c3a5f5630d30c470d47d7fd26d2d2fd4a7930"],
  "categories": [
   {
    "id": "economy",

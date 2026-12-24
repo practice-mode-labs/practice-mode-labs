@@ -1,0 +1,176 @@
+/* The home page's story sections: rewind, practice, get involved. The hero and leaderboard keep style.css. */
+@property --at { syntax: '<number>'; inherits: true; initial-value: 36 }
+main { padding: 0 }
+#results { padding: clamp(44px,4.6vw,76px) 0 0 }
+#results:focus, .story:focus { outline: none }
+.story { padding-top: clamp(44px,4.6vw,76px); scroll-margin-top: calc(var(--bar) - 12px) }
+#results { scroll-margin-top: calc(var(--bar) - 12px) }
+.opening { display: grid; grid-template-columns: 5fr 7fr; gap: 12px 40px; align-items: start; margin-bottom: 26px }
+.opening .heading { flex-wrap: wrap; gap: 10px 16px }
+.lead { font-size: 17px; line-height: 1.58; max-width: 40em; text-wrap: pretty }
+.lead a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
+.actions { display: flex; flex-wrap: wrap; gap: 12px }
+.actions .control { min-height: 44px; padding-inline: 18px; font-size: 15px }
+.actions .primary { width: auto; margin: 0 }
+.hero .actions { margin-top: calc(1.6 * var(--size)) }
+.story .notes { align-items: baseline }
+.story .notes span:first-child { display: block; max-width: 74ch; text-wrap: pretty }
+.chip { display: inline-grid; place-items: center; width: 24px; height: 25px; border-radius: 5px; font-weight: 600; font-size: 12px; line-height: 1 }
+.watch { display: inline-flex; align-items: center; gap: 16px; margin-top: 20px; border-radius: 8px; line-height: 1.45; color: var(--quiet) }
+.watch strong { display: block; color: var(--ink); font-weight: 600 }
+.still { position: relative; flex: none; overflow: hidden; border-radius: 8px }
+.still img { display: block; width: 176px; height: auto; transition: transform 300ms var(--ease) }
+.still svg { position: absolute; left: 8px; bottom: 8px; width: 34px; height: 34px; padding: 6px; border-radius: 50%; background: white; fill: var(--ink); box-shadow: 0 2px 10px #0d213d55 }
+dialog:has(video) { width: min(430px,94vw) }
+dialog:has(video) small { display: none }
+dialog video { display: block; width: 100%; max-height: calc(90dvh - 130px); margin-top: 14px; border-radius: 8px; background: #101a4c }
+
+/* choose a turn */
+.turns { display: grid; grid-template-columns: repeat(4,1fr); margin: 0; padding: 0; border: 0; min-width: 0; background: #f2f5f8 }
+.turns label { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px; padding: 15px 8px; border-bottom: 1px solid var(--line); color: #516071; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, color 150ms ease }
+.turns label + label { border-left: 1px solid var(--line) }
+.turns input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.turns label:has(:checked) { background: white; color: var(--ink); border-bottom-color: white; box-shadow: inset 0 3px var(--ink) }
+.turns label:has(:focus-visible) { outline: 3px solid #2458bf; outline-offset: -3px }
+
+/* one row per ending: name, timeline, result */
+.replayed { padding: 24px 28px 20px }
+.replayed .lanes { padding-top: 22px }
+.off { padding: 24px 28px }
+.says { font-size: 17px; line-height: 1.5; max-width: 62em; margin-bottom: 14px; text-wrap: pretty }
+/* all four sentences share one cell, so the timeline below doesn't move */
+.says { display: grid }
+.says span { grid-area: 1 / 1; visibility: hidden }
+.says .now { visibility: visible }
+.says strong { font: bold 22px/1.3 var(--serif); letter-spacing: -.03em; color: var(--ink); margin-right: 6px }
+.lane { display: grid; grid-template-columns: 176px 1fr 176px; column-gap: 20px; align-items: center; font-size: 15px }
+.lane > b { font-weight: 550; line-height: 1.25 }
+.out { color: var(--quiet); font-variant-numeric: tabular-nums }
+.track { position: relative; height: 46px; background: linear-gradient(90deg,#e8ecf0 1px,transparent 1px) 0 0 / calc((100% - 1px) / 6) 100% }
+.track > * { position: absolute; top: 50%; left: calc(var(--x) / 60 * 100%); transform: translate(-50%,-50%) }
+.track::before { content: ''; position: absolute; inset-block: 0; left: calc(var(--at) / 60 * 100%); border-left: 2px dashed #a3b3c3; margin-left: -1px }
+.track .run { --x: var(--at); width: calc((var(--to) - var(--at)) / 60 * 100%); height: 8px; border-radius: 3px; margin-top: -4px; transform-origin: left; transform: none; background: #8a99a8 }
+.run.W { background: #308872 }
+.run.L { background: #c8605a }
+.track .was { --x: 0; width: calc(var(--to) / 60 * 100%); height: 12px; margin-top: -6px; transform: none; border-radius: 3px;
+  background: linear-gradient(90deg, var(--ink) calc(var(--at) / var(--to) * 100%), #cbd4dd 0) }
+.no { width: 5px; height: 20px; border-radius: 2px; background: #e0776f; box-shadow: 0 0 0 2px white }
+.track .marker { --x: var(--at); top: -14px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: white; box-shadow: 0 0 0 1px #c6d0da, 0 2px 6px #172f4722 }
+.marker svg { width: 22px; height: 22px }
+.axis .track { height: 24px; background: none; color: var(--quiet); font-size: 13px; font-variant-numeric: tabular-nums }
+.axis .track::before { display: none }
+.key { display: flex; align-items: center; gap: 9px; margin-top: 12px; font-size: 14px; color: var(--quiet) }
+.key .no { height: 16px; flex-shrink: 0; box-shadow: none }
+.lanes { transition: --at 420ms var(--ease) }
+.before .run { transform: scaleX(0) }
+.before .plans :is(.chip,.out) { opacity: 0 }
+.go .run { transition: transform 480ms var(--ease) 300ms }
+.go .plans :is(.chip,.out) { transition: opacity 160ms ease 640ms }
+.all { border-top: 1px solid var(--line); font-size: 15px }
+.all summary { padding: 13px 28px; font-weight: 550; cursor: pointer }
+.all table { font-size: 14px }
+.all :is(th,td) { height: 38px; padding: 0 28px; border-top: 1px solid #e5e9ed; font-weight: 400 }
+.all thead th { font-weight: 550 }
+.all tbody tr { cursor: auto; font-size: 14px }
+
+/* the two endings, filmed in the game */
+.both { margin: 30px 0 14px; max-width: none }
+.endings { display: grid; grid-template-columns: 1fr 1fr; gap: 20px }
+.endings figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: white }
+.endings video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: var(--ink) }
+.endings figcaption { display: flex; align-items: center; gap: 12px; padding: 13px 18px; font-size: 15px; line-height: 1.45 }
+.endings .chip { flex: none }
+.endings figcaption span:last-child { text-wrap: pretty }
+.endings strong, .both strong { color: var(--ink); font-weight: 600 }
+
+/* practice */
+.split { display: grid; grid-template-columns: 5fr 7fr }
+.steps { margin: 0; padding: 26px 28px; list-style: none; counter-reset: step; display: grid; gap: 20px; align-content: center }
+.steps li { counter-increment: step; position: relative; padding-left: 42px; line-height: 1.48 }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: -1px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px; background: var(--ink); color: white; font: bold 15px/1 var(--serif) }
+.steps strong { display: block; color: var(--ink); font-weight: 600 }
+.result { padding: 26px 28px; border-left: 1px solid var(--line) }
+.result h3 { margin: 0 0 14px; font-size: 17px }
+
+.gains .lane { grid-template-columns: 132px 1fr 104px }
+.gains .track { background: linear-gradient(90deg, transparent calc(100%/6 - 1px), #8394a5 0 calc(100%/6 + 1px), transparent 0), linear-gradient(90deg, transparent calc(50% - 1px), #308872 0 calc(50% + 1px), transparent 0) }
+.gains .track::before { display: none }
+.gains .track > * { left: calc((var(--x) + 10) / 60 * 100%) }
+.gains .range { width: calc((var(--to) - var(--x)) / 60 * 100%); height: 10px; border-radius: 3px; background: #b4c1ce; transform: translateY(-50%) }
+.gains .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px white }
+.gains .out strong { display: block; font-size: 20px; line-height: 1.2; font-weight: 600; color: var(--ink) }
+.gains .out { font-size: 13px; white-space: nowrap }
+.gains .marks .track { height: 22px; background: none; font-size: 13px; color: var(--quiet); white-space: nowrap }
+.gains .axis .track { background: none }
+.reading { margin-top: 14px; font-size: 15px; text-wrap: pretty }
+
+/* get involved */
+.asks { margin: 0; padding: 0; list-style: none }
+.asks li { display: grid; grid-template-columns: 44px minmax(0,4fr) minmax(0,8fr); gap: 0 20px; align-items: center; padding: 20px 28px; line-height: 1.48 }
+.asks li + li { border-top: 1px solid #e5e9ed }
+.asks svg { width: 34px; height: 34px }
+.asks strong { grid-column: 2 }
+.asks span { grid-column: 3; text-wrap: pretty }
+.asks strong { font: bold 21px/1.25 var(--serif); letter-spacing: -.03em; color: var(--ink) }
+.story > .actions { margin-top: 22px }
+
+@media (hover:hover) and (pointer:fine) {
+  .turns label:hover:not(:has(:checked)) { background: #e9eff4 }
+  .all summary:hover { color: #005b83 }
+  .watch:hover strong { color: #005b83 }
+  .watch:hover img { transform: scale(1.04) }
+}
+@media(max-width:1000px) {
+  .lane { grid-template-columns: 132px 1fr 132px; column-gap: 14px; font-size: 14px }
+  .opening, .split { grid-template-columns: 1fr }
+  .result { border-left: 0; border-top: 1px solid var(--line) }
+}
+@media(max-width:740px) {
+  .hero .actions { justify-content: center; margin-top: 18px }
+  .lead { font-size: 16px }
+  .turns label { flex-direction: column; padding: 12px 4px 13px; font-size: 15px }
+  .turns .form { gap: 3px }
+  .turns .chip { width: 20px; height: 21px; font-size: 11px }
+  .replayed { padding: 20px 16px 16px }
+  .says { font-size: 16px }
+  .says strong { display: block; margin-bottom: 2px }
+  .lane { grid-template-columns: 1fr auto; row-gap: 2px; margin-top: 10px }
+  .lane .track { grid-row: 2; grid-column: 1 / -1; height: 32px }
+  .replayed .lanes { padding-top: 0 }
+  .played .track { margin-top: 30px }
+  .gains .lane { grid-template-columns: 1fr auto }
+  .gains .out strong { display: inline; font-size: 17px; margin-right: 4px }
+  .gains .marks { margin-top: 0 }
+  .gains .marks > :not(.track) { display: none }
+  .gains .marks .track { grid-row: 1 }
+  .axis { margin-top: 0 }
+  .track .marker { width: 28px; height: 28px }
+  .marker svg { width: 16px; height: 16px }
+  .still img { width: 132px }
+  .axis .track { grid-row: 1 }
+  .axis > :not(.track) { display: none }
+  .axis span span:first-child { transform: translateY(-50%) }
+  .axis span span:last-child { transform: translate(-100%,-50%) }
+  #export { display: none }
+  .all summary { padding-inline: 16px }
+  .endings { grid-template-columns: 1fr; gap: 14px }
+  .endings figcaption { padding: 12px 16px }
+  .all :is(th,td) { padding: 0 6px }
+  .all :is(th,td):first-child { padding-left: 16px }
+  .steps, .result { padding: 22px 16px }
+  .asks li { grid-template-columns: 34px 1fr; gap: 2px 14px; padding: 16px }
+  .asks svg { width: 30px; height: 30px; grid-row: 1 / 3; align-self: start }
+  .asks span { grid-column: 2 }
+  .story > .actions .control { flex: 1 1 100% }
+}
+@media(max-width:580px) {
+  #stats { flex-wrap: wrap; row-gap: 8px }
+  #stats span { white-space: nowrap }
+  #stats span:last-child { flex-basis: 100%; justify-content: center }
+  #stats span:last-child::before { display: none }
+}
+@media(max-width:360px) {
+  .axis span span:nth-child(2) { display: none }
+  .turns label { padding-inline: 2px }
+  .turns .chip { width: 17px; height: 19px; font-size: 10px }
+}

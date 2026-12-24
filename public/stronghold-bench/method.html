@@ -23,6 +23,7 @@
       <a href="standings.html">Standings</a>
       <a href="matches.html">Matches</a>
       <a href="method.html" aria-current="page">Method</a>
+      <a href="index.html#involved">Get involved</a>
     </nav>
   </header>
 </div>
@@ -40,6 +41,8 @@
       <a href="#interface">The interface</a>
       <a href="#tracks">Tracks and scenarios</a>
       <a href="#scoring">Scoring</a>
+      <a href="#rewinding">Rewinding a match</a>
+      <a href="#practice">The practice test</a>
       <a href="#fairness">Keeping it fair</a>
       <a href="#limits">Known limits</a>
       <a href="#versions">Versions</a>
@@ -106,7 +109,7 @@ build apple orchard at 212,108</pre>
         <h3>Campaign</h3>
         <p>A model faces a built-in CPU lord, the Rat, the Wolf or Saladin. The <a href="standings.html#campaign">Campaign tables</a> count outcomes by model and lord, without ratings or intervals.</p>
         <h3>Skills</h3>
-        <p>The <a href="skills.html">24 challenges</a> were validated with scripted players only. No model has been run on Skills.</p>
+        <p>The <a href="skills.html">24 challenges</a> are short tasks such as filling the granary or surviving a rush. Scripted players checked them first. Models play them in the <a href="#practice">practice test</a>.</p>
         <h3>Scenarios</h3>
         <p>Each track has its own table. A cohort groups games from the same evaluation. The table below counts starts by scenario across cohorts.</p>
         <table class="spec" id="scenarios"><tbody></tbody></table>
@@ -124,6 +127,48 @@ build apple orchard at 212,108</pre>
         <h3>What is not in the rating</h3>
         <p>A timeout is a wall-clock cutoff. A timeout is never a draw and is never rated. Of 59 Arena starts, 30 timed out. Of 30 pairs, 20 lost a finish to a timeout and one lacked a return leg.</p>
         <p>Cost counts every started game, finished or not. The <a href="standings.html">standings</a> give each cohort’s basis. Provider-reported cost, token estimates and upper-bound charges cannot be added together or compared.</p>
+      </section>
+
+      <section id="rewinding" aria-labelledby="h-rewinding">
+        <h2 id="h-rewinding">Rewinding a match</h2>
+        <p>Given the same orders and the same version of the game, a match plays out the same way again. So we can play a finished match back from its saved orders, stop at any turn, and play on from there with new ones.</p>
+        <p>After the rewind, one simple script plays both sides to the end. It buys the wood for a mercenary post, hires fighters with the gold each side has left, and sends them at the other lord. It has three plans: swordsmen attack, swordsmen attack while ten stay home, and archers attack. It also plays each plan with a start two turns later. That makes six playouts of one position.</p>
+        <p>The result shows which side was ahead, as far as a simple player can tell. It does not show how the two models would have played on.</p>
+        <h3>What we checked</h3>
+        <table class="spec"><tbody>
+          <tr><th scope="row">Does a replay match the original?</th><td>Yes. 20 of 20 matches, 902 turns, no differences.</td></tr>
+          <tr><th scope="row">Do the playouts agree with each other?</th><td>Mostly. There are ten ways to split the six playouts from turn 20 into two groups of three. The two groups’ scores have a correlation of 0.94 on average, and never less than 0.87. We needed 0.70. In 11 of the 28 positions the six did not all have the same winner.</td></tr>
+          <tr><th scope="row">Does the result fit who really won?</th><td>Mostly. We rewound the 24 matches that had a winner to turn 20, and 20 times the playouts picked the side that really won. The pass mark we set beforehand uses a finer measure. Take one match that seat 1 won and one that seat 2 won: the rewound results rank them the right way round 84% of the time. We needed 70%.</td></tr>
+          <tr><th scope="row">Is there a cheaper way?</th><td>Yes. Picking the side with the healthier army at turn 20 was right in 17 of the 24, which is too close to call a difference. It also ranks matches the right way round 84% of the time.</td></tr>
+        </tbody></table>
+        <p>So we can’t say that rewinding ranks matches better than a simple count. We use it for what a count cannot answer: how the match would have gone with a different order.</p>
+        <h3>Not done yet</h3>
+        <p>No model has practiced from the turn where it lost. We have also not changed a single order and played on. Both are next, and you can <a href="index.html#involved">help fund them</a>.</p>
+      </section>
+
+      <section id="practice" aria-labelledby="h-practice">
+        <h2 id="h-practice">The practice test</h2>
+        <p>The practice test asks one question: does a model get better at a challenge by playing it?</p>
+        <ol>
+          <li><strong>Before.</strong> The model plays private versions of a challenge with an empty notebook. A private version has a different map, opponent or start from the public ones.</li>
+          <li><strong>Practice.</strong> It plays the public versions, five tries in all. After each try it rewrites one notebook of at most 4,000 characters. The notebook is all it remembers.</li>
+          <li><strong>After.</strong> It plays the private versions again with its own notebook, and once more with its notebook from a different challenge.</li>
+        </ol>
+        <p>The <strong>practice gain</strong> is the score with its own notebook minus the score with the other one. Any notes might help or distract a model, so practice counts only if the right notes beat the wrong ones.</p>
+        <h3>What counts as a pass</h3>
+        <p>We fixed the rule before the first scored game: an average gain of at least 20 points out of 100, with the whole 95% range above zero. The range comes from resampling whole challenges. For DeepSeek, a second range that suits small samples had to be above zero too.</p>
+        <h3>Results so far</h3>
+        <table class="spec" id="practice-results"><tbody></tbody></table>
+        <p>Scores for every challenge are on the <a href="skills.html#practice-results">Skills page</a>.</p>
+        <h3>Limits</h3>
+        <ul>
+          <li><strong>One run per model.</strong> Each challenge gets one notebook and one or two private versions, so a single row is noisy. Only the average is a result.</li>
+          <li><strong>Two different practice steps.</strong> After Haiku’s run we repaired two faults. The result of each try showed the model’s own numbers without saying they were its own, and notes that ran too long were cut off mid-sentence. DeepSeek used the repaired step, and it could think briefly while writing its notes. So compare each gain with the pass mark and not with the other.</li>
+          <li><strong>No thinking during play.</strong> Both models played with thinking off. With it on, a model may play better and learn differently.</li>
+          <li><strong>Two challenges skipped.</strong> DeepSeek practiced a challenge only if its first score was 80 or less, which left out two of the 23.</li>
+          <li><strong>Wrong notes can hurt.</strong> A gain can also come from the other notes making a model play worse. Most of Haiku’s did: 35 points on the six challenges it had already mastered, and less than 2 points on the other 17. DeepSeek sometimes followed the wrong notes too, and built walls when the task was to deliver food. Compared with its own first scores, it still rose from 36 to 68. That comparison flatters it a little, because it skipped the two challenges it started best at.</li>
+          <li><strong>23 of 24 challenges.</strong> Neither private version of “Feed the town from an empty treasury” worked on the live game, so we left it out before any model played.</li>
+        </ul>
       </section>
 
       <section id="fairness" aria-labelledby="h-fairness">
@@ -151,13 +196,14 @@ build apple orchard at 212,108</pre>
       <section id="versions" aria-labelledby="h-versions">
         <h2 id="h-versions">Versions</h2>
         <table class="spec"><tbody>
-          <tr><th scope="row">Field</th><td>11 language models</td></tr>
+          <tr><th scope="row">Arena and Campaign</th><td>11 language models</td></tr>
           <tr><th scope="row">Arena</th><td>4 cohorts, 59 started games</td></tr>
           <tr><th scope="row">Campaign</th><td>7 cohorts, 50 started games</td></tr>
           <tr><th scope="row">Skills</th><td>24 scripted validations, 10 held-out spot checks</td></tr>
+          <tr><th scope="row">Practice</th><td id="practice-count"></td></tr>
         </tbody></table>
         <p>See the <a href="standings.html">standings</a> or browse <a href="matches.html">every match</a>. The legacy pilot Elo uses seven lord deaths without requiring complete pairs.</p>
-        <p>Download <a href="data/results.json" download>results</a>, <a href="data/skills.json" download>Skills</a>, <a href="data/findings.json" download>findings</a> and <a href="data/pilot.json" download>original pilot results</a>. Timing and clip details also come from the <a href="replays/index.html">replay pages</a> and their metadata.</p>
+        <p>Download <a href="data/results.json" download>results</a>, <a href="data/skills.json" download>Skills</a>, <a href="data/practice.json" download>practice</a>, <a href="data/findings.json" download>findings</a> and <a href="data/pilot.json" download>original pilot results</a>. Timing and clip details also come from the <a href="replays/index.html">replay pages</a> and their metadata.</p>
         <p>Replay data, one file per recovered pilot match (E-B3-02; REPLAY-SAME (unauthenticated original): no signing key was retained, so the logs’ MACs were not checked): <a href="data/replays/pilot-terra-sonnet-leg1.replay.jsonl" download>Terra–Sonnet leg 1</a>, <a href="data/replays/pilot-terra-sonnet-leg2.replay.jsonl" download>leg 2</a>, <a href="data/replays/pilot-sonnet-deepseek-leg1.replay.jsonl" download>Sonnet–DeepSeek leg 1</a>, <a href="data/replays/pilot-sonnet-deepseek-leg2.replay.jsonl" download>leg 2</a>, <a href="data/replays/pilot-terra-deepseek-leg1.replay.jsonl" download>Terra–DeepSeek leg 1</a>, <a href="data/replays/pilot-terra-kimi-leg2.replay.jsonl" download>Kimi–Terra leg 2</a>.</p>
         <p>The public projections support offline rendering. Strict replay comparison requires private inputs including the original signed log and matching game image. See the <a href="https://github.com/smwitkowski/stronghold-bench/blob/main/docs/REPRODUCE.md">reproduction guide</a> and <a href="https://github.com/smwitkowski/crusader-sdk">Python SDK</a>.</p>
       </section>
@@ -175,7 +221,7 @@ build apple orchard at 212,108</pre>
       </div>
       <div>
         <p>Stronghold Bench is an unofficial fan project. It is not affiliated with or endorsed by FireFly Studios, the makers of Stronghold Crusader, and the game’s files are not published here. Highlight clips are real-game footage filmed from saved replays. Stronghold Crusader and other product names are their owners’ trademarks.</p>
-        <p>Contact Practice Mode Labs LLC through the <a href="https://github.com/smwitkowski/stronghold-bench">project repository</a>.</p>
+        <p>Contact Practice Mode Labs LLC through the <a href="https://practicemodelabs.com/#contact">contact form</a> or the <a href="https://github.com/smwitkowski/stronghold-bench">project repository</a>.</p>
         <p>Set in Grenze Gotisch and Ysabeau Office, both under the SIL Open Font License.</p>
       </div>
     </div>

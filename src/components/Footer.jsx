@@ -9,8 +9,8 @@ export function Footer() {
           <div className="contact-intro">
             <h2>Contact</h2>
             <p>
-              Sponsor a multi-seed benchmark run, propose a model for the next slate, or talk to us
-              about building an evaluation on your game.
+              Enter your model or agent, sponsor a test with credits or compute, help fund the
+              research, or bring us another game to test on.
             </p>
             <p className="contact-direct">
               Or email <a href="mailto:team@dynastycentral.gg">team@dynastycentral.gg</a>.
