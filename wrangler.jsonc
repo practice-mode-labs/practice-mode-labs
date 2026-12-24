@@ -1,0 +1,6 @@
+{
+  "name": "practice-mode-labs",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-08-21",
+  "services": [{ "binding": "CONTACT_EMAIL", "service": "pml-contact-mail" }]
+}

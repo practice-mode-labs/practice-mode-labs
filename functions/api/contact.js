@@ -26,15 +26,14 @@ export async function onRequestPost({ request, env }) {
 
   if (website) return json({ ok: true });
   if (!emailPattern.test(email) || email.length > 254) return json({ error: "Enter a valid email address." }, 400);
-  if (message.length < 12 || message.length > 1800) return json({ error: "Tell us a little more about the workflow." }, 400);
+  if (message.length < 12 || message.length > 1800) return json({ error: "Tell us a little more." }, 400);
   if (!env.CONTACT_EMAIL?.send) return json({ error: "Email delivery is still being connected. Please try again soon." }, 503);
 
   try {
     await env.CONTACT_EMAIL.send({
-      to: "team@dynastycentral.gg",
       from: { email: "website@practicemodelabs.com", name: "Practice Mode Labs" },
       replyTo: email,
-      subject: "New game workflow from Practice Mode Labs",
+      subject: "Message from practicemodelabs.com",
       text: `From: ${email}\n\n${message}`,
       html: `<p><strong>From:</strong> ${escapeHtml(email)}</p><p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>`,
     });
